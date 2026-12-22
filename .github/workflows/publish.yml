@@ -1,7 +1,7 @@
 name: Publish
 
 # 打上 vX.Y.Z 的 tag 就發佈。
-# web 與 android 發到 GitHub Packages；
+# web 發到 GitHub Packages、android 發到 Maven Central (Central Portal)；
 # Swift 沒有 GitHub Packages registry，SwiftPM 直接吃 git tag，所以 ios 只要建 Release。
 on:
   push:
@@ -42,7 +42,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   android:
-    name: Maven → GitHub Packages
+    name: Maven → Maven Central
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -62,12 +62,15 @@ jobs:
             echo "::error::tag 是 $tag，但 gradle.properties 是 $ver"
             exit 1
           fi
-      - name: 發佈
+      - name: 發佈到 Maven Central
         working-directory: android
-        run: ./gradlew :leokit:publishReleasePublicationToGitHubPackagesRepository --no-daemon
+        run: ./gradlew :leokit:publishToMavenCentral -PrequireSigning=true --no-daemon
         env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_IN_MEMORY_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
 
   ios:
     name: Swift Package（建 Release）

@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
-    `maven-publish`
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 android {
@@ -21,13 +21,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
     }
 }
 
@@ -55,45 +48,62 @@ dependencies {
     testImplementation(libs.compose.ui)
 }
 
-publishing {
-    publications {
-        register<MavenPublication>("release") {
-            groupId = providers.gradleProperty("GROUP").get()
-            artifactId = "leokit"
-            version = providers.gradleProperty("VERSION_NAME").get()
+// 依 Maven Central (Central Portal) 官方發佈規範設定：
+// https://central.sonatype.org/publish/requirements/
+// https://central.sonatype.org/publish/publish-portal-gradle/
+// 外掛文件：https://vanniktech.github.io/gradle-maven-publish-plugin/central/
+mavenPublishing {
+    publishToMavenCentral(automaticRelease = true)
 
-            afterEvaluate { from(components["release"]) }
+    val shouldSign = providers.gradleProperty("signingInMemoryKey").isPresent ||
+        providers.gradleProperty("signing.keyId").isPresent ||
+        providers.gradleProperty("signing.gnupg.keyName").isPresent ||
+        providers.gradleProperty("requireSigning").map(String::toBoolean).getOrElse(false)
+    if (shouldSign) {
+        signAllPublications()
+    }
 
-            pom {
-                name.set("LeoKit")
-                description.set("LeoKit — 一份語意 token 來源，三種原生實作。這是 Android 端的實作層。")
-                url.set("https://github.com/leoho0722/LeoKit")
-                licenses {
-                    license {
-                        name.set("MIT License")
-                        url.set("https://github.com/leoho0722/LeoKit/blob/main/LICENSE")
-                    }
-                }
-                developers {
-                    developer {
-                        id.set("leoho0722")
-                        name.set("Leo Ho")
-                    }
-                }
-                scm {
-                    url.set("https://github.com/leoho0722/LeoKit")
-                    connection.set("scm:git:https://github.com/leoho0722/LeoKit.git")
-                }
+    coordinates(
+        groupId = providers.gradleProperty("GROUP").get(),
+        artifactId = "leokit",
+        version = providers.gradleProperty("VERSION_NAME").get(),
+    )
+
+    pom {
+        name.set("LeoKit")
+        description.set("LeoKit 跨平台設計系統的 Android Jetpack Compose 與 Material 3 實作層。")
+        inceptionYear.set("2026")
+        url.set("https://github.com/leoho0722/LeoKit")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://github.com/leoho0722/LeoKit/blob/main/LICENSE")
+                distribution.set("https://github.com/leoho0722/LeoKit/blob/main/LICENSE")
             }
         }
+        developers {
+            developer {
+                id.set("leoho0722")
+                name.set("Leo Ho")
+                email.set("leo160918@gmail.com")
+                url.set("https://github.com/leoho0722")
+            }
+        }
+        scm {
+            url.set("https://github.com/leoho0722/LeoKit")
+            connection.set("scm:git:https://github.com/leoho0722/LeoKit.git")
+            developerConnection.set("scm:git:ssh://git@github.com/leoho0722/LeoKit.git")
+        }
     }
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/leoho0722/LeoKit")
-            credentials {
-                username = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-                password = providers.gradleProperty("gpr.token").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
+}
+
+// 供本機驗證用的暫存 Maven 目錄，搭配 -PlocalStagingDir=<路徑> 使用。
+providers.gradleProperty("localStagingDir").orNull?.let { stagingPath ->
+    publishing {
+        repositories {
+            maven {
+                name = "LocalStaging"
+                url = uri(file(stagingPath))
             }
         }
     }
