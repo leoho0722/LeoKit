@@ -24,3 +24,6 @@ xcuserdata/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Environment
+.env
