@@ -1,6 +1,6 @@
 {
   "name": "@leoho0722/leokit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "LeoKit — 一份語意 token 來源，三種原生實作。這是 Web 端的實作層。",
   "license": "MIT",
   "author": "Leo Ho",

@@ -45,7 +45,7 @@ node tokens/generate.mjs
 ### 產生檔與手寫檔的分界
 
 - iOS：`LKColorValues.generated.swift` 是主題原始值表，`LKColor.generated.swift` 是畫面用的動態色；把原始值轉成動態 `Color` 的邏輯在手寫的 `LKColorValue.swift`，`LKShape.swift` 則把產生的 `LKRadius` 數值包成 continuous 的 `RoundedRectangle`。
-- Android：產生 `LKColorScheme`、`LKMetrics`、`LKTypography` 三個檔；手寫的 `LKTheme.kt` 把它們組成主題，元件一律透過 `LKTheme.colors`／`.typography`／`.shapes` 取用，不要直接引用產生檔。
+- Android：產生 `LKColorScheme`、`LKMetrics`、`LKTypography` 三個檔；手寫的 `LKTheme.kt` 把它們組成主題並將完整的 Material 3 `ColorScheme` 與 `Typography` 傳入 `MaterialTheme`，元件一律透過 `LKTheme.colors`／`.typography`／`.shapes` 取用，不要直接引用產生檔。
 - Web：`tokens.generated.css` 提供自訂屬性與字級 class，手寫的 `leokit.css` 只消費這些變數、不寫死任何色值；`tokens.generated.ts` 是同一份資料的 TypeScript 型別化版本。
 
 改色值動 `tokens.json`，改色彩行為動手寫檔。
@@ -95,6 +95,13 @@ node tokens/generate.mjs
 - `-Xexplicit-api=strict` 也會套用到測試原始碼，因此測試裡的宣告同樣要標註 `public`。
 - Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`）。
 - `LKAvatar` 接受呼叫端提供的圖片內容，不替使用者選擇 Coil 或 Glide；`LKTip` 的狀態交由 App 的 DataStore 管理。
+- 發佈使用 `com.vanniktech.maven.publish` 推送至 Maven Central (Central Portal)，不再發佈到 GitHub Packages。本機驗證發佈產物可執行：
+
+  ```bash
+  LANG=C.UTF-8 ./gradlew :leokit:publishAllPublicationsToLocalStagingRepository \
+    -PlocalStagingDir=/tmp/leokit-maven-staging --no-daemon
+  ```
+
 - 只跑單一測試時過濾到 class 層級即可；測試名稱是中文 backtick 函式名，用 method 名過濾很脆弱：
 
   ```bash
@@ -155,7 +162,7 @@ swiftc -parse ios/Sources/LeoKit/Tokens/*.swift
 - 優先使用現有 token，不要在元件內新增未定義的色彩、間距、圓角或尺寸常數。
 - 保持公開 API 的命名與既有元件風格一致；新增行為應補上對應平台的測試。
 - 不要提交 `node_modules/`、`web/dist/`、Gradle/Xcode 建置輸出、`local.properties` 或其他已列於 `.gitignore` 的本機檔案。
-- 發佈版本時，`web/package.json` 與 `android/gradle.properties` 的版本必須和 `vX.Y.Z` tag 一致；iOS 套件則透過 git tag 發佈。
+- 發佈版本時，`web/package.json`（含 `web/package-lock.json`）與 `android/gradle.properties` 的版本必須和 `vX.Y.Z` tag 一致；Android 發佈至 Maven Central，Web 發佈至 GitHub Packages，iOS 套件透過 git tag 發佈。
 
 ## 交付前檢查
 

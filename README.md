@@ -92,26 +92,24 @@ swift package describe          # iOS：只驗證 manifest
 ### Swift Package
 
 ```swift
-.package(url: "https://github.com/leoho0722/LeoKit.git", from: "0.1.0")
+.package(url: "https://github.com/leoho0722/LeoKit.git", from: "0.2.0")
 ```
 
 ### Android
+
+套件發佈在 Maven Central，不需要任何存取憑證：
 
 ```kotlin
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
-        maven("https://maven.pkg.github.com/leoho0722/LeoKit") {
-            credentials {
-                username = providers.gradleProperty("gpr.user").orNull
-                password = providers.gradleProperty("gpr.token").orNull   // 需要 read:packages
-            }
-        }
+        google()
+        mavenCentral()
     }
 }
 
 // build.gradle.kts
-implementation("io.github.leoho0722:leokit:0.1.0")
+implementation("io.github.leoho0722:leokit:0.2.0")
 ```
 
 ### Web
@@ -124,7 +122,8 @@ npm install @leoho0722/leokit
 ## 發佈
 
 打上 `vX.Y.Z` 的 tag，`publish` workflow 會：把 npm 套件發到 GitHub Packages、
-把 AAR 發到 GitHub Packages 的 Maven、並為 Swift Package 建立 GitHub Release。
+把 Android AAR（含 sources 與 javadoc 產物及 GPG 簽章）發到 Maven Central (Central Portal)、
+並為 Swift Package 建立 GitHub Release。
 workflow 會檢查 tag 與 `web/package.json`、`android/gradle.properties` 的版本一致，不一致就中止。
 
 ## 授權
