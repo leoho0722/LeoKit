@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 
 /**
  * 在少數幾個互斥的檢視或篩選條件之間切換。
@@ -60,6 +61,12 @@ public fun LKSegmentedControl(
                     inactiveContainerColor = colors.bgSubtle,
                     inactiveContentColor = colors.textSecondary,
                     inactiveBorderColor = colors.borderControl,
+                    disabledActiveContainerColor = colors.bgSurface.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledActiveContentColor = colors.textDisabled,
+                    disabledActiveBorderColor = colors.borderSubtle,
+                    disabledInactiveContainerColor = colors.bgSubtle.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledInactiveContentColor = colors.textDisabled,
+                    disabledInactiveBorderColor = colors.borderSubtle,
                 ),
             ) {
                 Text(text = label, style = LKTheme.typography.label)

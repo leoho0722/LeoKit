@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
 /**
@@ -52,6 +54,11 @@ public fun LKSheet(
         containerColor = colors.bgElevated,
         contentColor = colors.textPrimary,
         scrimColor = colors.bgScrim,
+        dragHandle = {
+            BottomSheetDefaults.DragHandle(
+                color = colors.textSecondary.copy(alpha = LKOpacity.opacityDisabled),
+            )
+        },
     ) {
         Column(
             modifier = Modifier

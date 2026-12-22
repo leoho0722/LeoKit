@@ -47,7 +47,16 @@ public fun LKTabBar(
                     if (item.badge == null) {
                         Icon(imageVector = item.icon, contentDescription = null)
                     } else {
-                        BadgedBox(badge = { Badge { Text(text = item.badge) } }) {
+                        BadgedBox(
+                            badge = {
+                                Badge(
+                                    containerColor = colors.danger,
+                                    contentColor = colors.textOnDanger,
+                                ) {
+                                    Text(text = item.badge)
+                                }
+                            },
+                        ) {
                             Icon(imageVector = item.icon, contentDescription = null)
                         }
                     }
@@ -59,6 +68,8 @@ public fun LKTabBar(
                     indicatorColor = colors.brandSubtle,
                     unselectedIconColor = colors.textSecondary,
                     unselectedTextColor = colors.textSecondary,
+                    disabledIconColor = colors.textDisabled,
+                    disabledTextColor = colors.textDisabled,
                 ),
             )
         }

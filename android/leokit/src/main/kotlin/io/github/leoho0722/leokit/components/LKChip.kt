@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSize
 
 /**
@@ -76,11 +77,16 @@ public fun LKChip(
                 labelColor = colors.textSecondary,
                 leadingIconColor = colors.textSecondary,
                 trailingIconColor = colors.textSecondary,
+                disabledContainerColor = colors.bgSubtle.copy(alpha = LKOpacity.opacityDisabled),
+                disabledLabelColor = colors.textDisabled,
+                disabledLeadingIconColor = colors.textDisabled,
+                disabledTrailingIconColor = colors.textDisabled,
             ),
             border = InputChipDefaults.inputChipBorder(
                 enabled = enabled,
                 selected = false,
                 borderColor = colors.borderControl,
+                disabledBorderColor = colors.borderSubtle,
                 borderWidth = LKSize.hairline,
             ),
         )
@@ -98,7 +104,12 @@ public fun LKChip(
             containerColor = colors.bgSurface,
             labelColor = colors.textSecondary,
             iconColor = colors.textSecondary,
+            disabledContainerColor = colors.bgSubtle.copy(alpha = LKOpacity.opacityDisabled),
+            disabledLabelColor = colors.textDisabled,
+            disabledLeadingIconColor = colors.textDisabled,
+            disabledTrailingIconColor = colors.textDisabled,
             selectedContainerColor = colors.brandSubtle,
+            disabledSelectedContainerColor = colors.brandSubtle.copy(alpha = LKOpacity.opacityDisabled),
             selectedLabelColor = colors.brandInk,
             selectedLeadingIconColor = colors.brandInk,
         ),
@@ -108,6 +119,8 @@ public fun LKChip(
             selected = selected,
             borderColor = colors.borderControl,
             selectedBorderColor = colors.brand,
+            disabledBorderColor = colors.borderSubtle,
+            disabledSelectedBorderColor = colors.brand.copy(alpha = LKOpacity.opacityDisabled),
             borderWidth = LKSize.hairline,
             selectedBorderWidth = LKSize.borderWStrong,
         ),

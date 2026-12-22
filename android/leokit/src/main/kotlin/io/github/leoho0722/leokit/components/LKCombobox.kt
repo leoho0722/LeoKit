@@ -58,13 +58,40 @@ public fun LKCombobox(
                 onSearch = { onExpandedChange(false) },
                 expanded = expanded,
                 onExpandedChange = onExpandedChange,
-                placeholder = { Text(text = placeholder, style = typography.body) },
+                placeholder = {
+                    Text(
+                        text = placeholder,
+                        style = typography.body,
+                        color = colors.textTertiary,
+                    )
+                },
+                colors = SearchBarDefaults.inputFieldColors(
+                    focusedTextColor = colors.textPrimary,
+                    unfocusedTextColor = colors.textPrimary,
+                    disabledTextColor = colors.textDisabled,
+                    focusedContainerColor = colors.bgSurface,
+                    unfocusedContainerColor = colors.bgSurface,
+                    disabledContainerColor = colors.bgSubtle,
+                    cursorColor = colors.brand,
+                    focusedLeadingIconColor = colors.textSecondary,
+                    unfocusedLeadingIconColor = colors.textSecondary,
+                    disabledLeadingIconColor = colors.textDisabled,
+                    focusedTrailingIconColor = colors.textSecondary,
+                    unfocusedTrailingIconColor = colors.textSecondary,
+                    disabledTrailingIconColor = colors.textDisabled,
+                    focusedPlaceholderColor = colors.textTertiary,
+                    unfocusedPlaceholderColor = colors.textTertiary,
+                    disabledPlaceholderColor = colors.textDisabled,
+                ),
             )
         },
         expanded = expanded,
         onExpandedChange = onExpandedChange,
         modifier = modifier,
-        colors = SearchBarDefaults.colors(containerColor = colors.bgSurface),
+        colors = SearchBarDefaults.colors(
+            containerColor = colors.bgSurface,
+            dividerColor = colors.borderSubtle,
+        ),
     ) {
         if (matches.isEmpty()) {
             LKEmptyState(title = emptyText, icon = LKIcons.Search, compact = true)

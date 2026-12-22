@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -63,6 +64,8 @@ public fun LKCard(
         colors = CardDefaults.cardColors(
             containerColor = colors.bgSurface,
             contentColor = colors.textPrimary,
+            disabledContainerColor = colors.bgSurface.copy(alpha = LKOpacity.opacityDisabled),
+            disabledContentColor = colors.textDisabled,
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = tonal),
         border = BorderStroke(

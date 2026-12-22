@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -68,6 +69,9 @@ public fun LKCheckbox(
                 checkedColor = colors.brand,
                 uncheckedColor = colors.borderControl,
                 checkmarkColor = colors.textOnBrand,
+                disabledCheckedColor = colors.brand.copy(alpha = LKOpacity.opacityDisabled),
+                disabledUncheckedColor = colors.borderControl.copy(alpha = LKOpacity.opacityDisabled),
+                disabledIndeterminateColor = colors.brand.copy(alpha = LKOpacity.opacityDisabled),
             ),
         )
         Column(

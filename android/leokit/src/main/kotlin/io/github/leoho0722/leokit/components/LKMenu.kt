@@ -65,7 +65,11 @@ public fun LKMenu(
                         Text(
                             text = item.label,
                             style = typography.body,
-                            color = if (item.isDanger) colors.danger else colors.textPrimary,
+                            color = when {
+                                !item.isEnabled -> colors.textDisabled
+                                item.isDanger -> colors.danger
+                                else -> colors.textPrimary
+                            },
                         )
                     },
                     onClick = item.onSelect,
@@ -95,6 +99,8 @@ public fun LKMenu(
                         leadingIconColor = if (item.isDanger) colors.danger else colors.textSecondary,
                         trailingIconColor = colors.brand,
                         disabledTextColor = colors.textDisabled,
+                        disabledLeadingIconColor = colors.textDisabled,
+                        disabledTrailingIconColor = colors.textDisabled,
                     ),
                 )
             }

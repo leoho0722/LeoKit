@@ -86,14 +86,20 @@ public fun LKTextField(
             textStyle = typography.body,
             shape = LKShapes.md,
             placeholder = placeholder?.let {
-                { Text(text = it, style = typography.body, color = colors.textTertiary) }
+                {
+                    Text(
+                        text = it,
+                        style = typography.body,
+                        color = if (enabled) colors.textTertiary else colors.textDisabled,
+                    )
+                }
             },
             leadingIcon = leadingIcon?.let {
                 {
                     Icon(
                         imageVector = it,
                         contentDescription = null,
-                        tint = colors.textTertiary,
+                        tint = if (enabled) colors.textTertiary else colors.textDisabled,
                         modifier = Modifier.size(LKSize.iconMd),
                     )
                 }
@@ -101,13 +107,27 @@ public fun LKTextField(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = colors.textPrimary,
                 unfocusedTextColor = colors.textPrimary,
+                disabledTextColor = colors.textDisabled,
+                errorTextColor = colors.textPrimary,
                 focusedContainerColor = colors.bgSurface,
                 unfocusedContainerColor = colors.bgSurface,
+                disabledContainerColor = colors.bgSubtle,
+                errorContainerColor = colors.bgSurface,
                 // 「靠邊框才能辨識」的控制項用 borderControl，對三個面都有 3:1
                 unfocusedBorderColor = colors.borderControl,
                 focusedBorderColor = colors.borderFocus,
+                disabledBorderColor = colors.borderSubtle,
                 errorBorderColor = colors.danger,
                 cursorColor = colors.brand,
+                errorCursorColor = colors.danger,
+                focusedLeadingIconColor = colors.textTertiary,
+                unfocusedLeadingIconColor = colors.textTertiary,
+                disabledLeadingIconColor = colors.textDisabled,
+                errorLeadingIconColor = colors.textTertiary,
+                focusedPlaceholderColor = colors.textTertiary,
+                unfocusedPlaceholderColor = colors.textTertiary,
+                disabledPlaceholderColor = colors.textDisabled,
+                errorPlaceholderColor = colors.textTertiary,
             ),
         )
         when {

@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -65,6 +66,8 @@ public fun LKRadio(
             colors = RadioButtonDefaults.colors(
                 selectedColor = colors.brand,
                 unselectedColor = colors.borderControl,
+                disabledSelectedColor = colors.brand.copy(alpha = LKOpacity.opacityDisabled),
+                disabledUnselectedColor = colors.borderControl.copy(alpha = LKOpacity.opacityDisabled),
             ),
         )
         Column(

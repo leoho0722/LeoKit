@@ -11,10 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -51,6 +53,12 @@ public fun LKToggle(
         uncheckedTrackColor = colors.bgSubtle,
         uncheckedBorderColor = colors.borderControl,
         uncheckedThumbColor = colors.textSecondary,
+        disabledCheckedThumbColor = colors.textOnBrand.copy(alpha = LKOpacity.opacityDisabled),
+        disabledCheckedTrackColor = colors.brand.copy(alpha = LKOpacity.opacityDisabled),
+        disabledCheckedBorderColor = Color.Transparent,
+        disabledUncheckedThumbColor = colors.textSecondary.copy(alpha = LKOpacity.opacityDisabled),
+        disabledUncheckedTrackColor = colors.bgSubtle.copy(alpha = LKOpacity.opacityDisabled),
+        disabledUncheckedBorderColor = colors.borderControl.copy(alpha = LKOpacity.opacityDisabled),
     )
 
     if (label == null) {

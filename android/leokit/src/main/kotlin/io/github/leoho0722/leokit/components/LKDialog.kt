@@ -1,6 +1,7 @@
 package io.github.leoho0722.leokit.components
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,17 +43,24 @@ public fun LKDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            val confirmColor = if (isDestructive) colors.danger else colors.brand
+            TextButton(
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(contentColor = confirmColor),
+            ) {
                 Text(
                     text = confirmLabel,
                     style = typography.label,
-                    color = if (isDestructive) colors.danger else colors.brand,
+                    color = confirmColor,
                 )
             }
         },
         modifier = modifier,
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            TextButton(
+                onClick = onDismissRequest,
+                colors = ButtonDefaults.textButtonColors(contentColor = colors.textSecondary),
+            ) {
                 Text(text = cancelLabel, style = typography.label, color = colors.textSecondary)
             }
         },

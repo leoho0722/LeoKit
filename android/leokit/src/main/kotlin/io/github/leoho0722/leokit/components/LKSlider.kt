@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
 /**
@@ -74,7 +75,14 @@ public fun LKSlider(
                 colors = SliderDefaults.colors(
                     thumbColor = bar,
                     activeTrackColor = bar,
+                    activeTickColor = colors.textOnBrand.copy(alpha = LKOpacity.opacityDisabled),
                     inactiveTrackColor = colors.bgInset,
+                    inactiveTickColor = colors.textSecondary.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledThumbColor = bar.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledActiveTrackColor = bar.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledActiveTickColor = colors.textOnBrand.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledInactiveTrackColor = colors.bgInset.copy(alpha = LKOpacity.opacityDisabled),
+                    disabledInactiveTickColor = colors.textSecondary.copy(alpha = LKOpacity.opacityDisabled),
                 ),
             )
             Text(
