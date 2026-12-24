@@ -32,7 +32,7 @@ node tokens/generate.mjs
 - `web/src/tokens.generated.css`
 - `web/src/tokens.generated.ts`
 
-不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會重新產生並以 `git diff --exit-code` 檢查結果是否過期。
+不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會刪掉所有產生檔再重新產生，並以 `git diff --exit-code` 檢查結果是否過期，漏提交的新檔與殘留的舊檔也會擋下。
 
 ### 為什麼有兩個來源檔
 
