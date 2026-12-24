@@ -444,6 +444,33 @@ test('Avatar 的退階順序：圖片 → 首字 → 字形，中日韓取一個
   assert.equal(anonymous.getAttribute('aria-hidden'), 'true', '沒有名稱時對閱讀器隱藏');
 });
 
+test('Avatar 的首字依文字系統取字，不會切壞 emoji', () => {
+  // 三端用同一組名字與預期值，改其中一端時另外兩端要一起改
+  for (const [name, expected] of [
+    ['林怡君', '林'],
+    ['さくら', 'さ'],
+    ['김민준', '김'],
+    ['𠮷田 太郎', '𠮷'],
+    ['Leo Ho', 'LH'],
+    ['Élodie Martin', 'ÉM'],
+    ['Иван Петров', 'ИП'],
+    ['🐱 Cat', '🐱C'],
+    ['  leo\u3000ho  ', 'LH'],
+  ]) {
+    assert.equal(Avatar({ name }).querySelector('span').textContent, expected, name);
+  }
+});
+
+test('Avatar 的名字只有空白時視同沒有名字', () => {
+  const blank = Avatar({ name: ' ' });
+  assert.ok(blank.querySelector('svg'), '退回人形字形');
+  assert.equal(blank.getAttribute('aria-hidden'), 'true');
+  assert.equal(blank.getAttribute('aria-label'), null);
+
+  const labelled = Avatar({ name: ' ', ariaLabel: '帳號' });
+  assert.equal(labelled.getAttribute('aria-label'), '帳號', '還有 ariaLabel 時以它為名稱');
+});
+
 test('Avatar 的 square 與 brand 是語意修飾類', () => {
   const service = Avatar({ name: 'Netflix', square: true, tone: 'brand' });
   assert.match(service.className, /lk-avatar--square/);
@@ -1099,6 +1126,15 @@ test('Table 有 caption 但放得下時不是 region、不進 Tab 順序；溢�
   } finally {
     delete window.ResizeObserver;
   }
+});
+
+test('leokit.css 的骨架方塊與對話框、面板圓角和另外兩端一致', () => {
+  const css = readFileSync(new URL('../dist/leokit.css', import.meta.url), 'utf8');
+  const rule = (selector) => css.split(`\n${selector} {`)[1].split('}')[0];
+  assert.match(rule('.lk-skeleton'), /border-radius: var\(--radius-4\)/);
+  assert.match(rule('.lk-dialog'), /border-radius: var\(--radius-20\)/);
+  assert.match(rule('.lk-sheet'), /border-start-start-radius: var\(--radius-20\)/);
+  assert.match(rule('.lk-sheet'), /border-start-end-radius: var\(--radius-20\)/);
 });
 
 test('leokit.css 不用 CSS nesting，減少動態與由右至左的覆寫在不支援 nesting 的瀏覽器也生效', () => {

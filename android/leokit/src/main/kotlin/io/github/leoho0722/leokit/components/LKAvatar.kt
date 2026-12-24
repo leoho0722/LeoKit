@@ -15,6 +15,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import io.github.leoho0722.leokit.LKTheme
 import io.github.leoho0722.leokit.tokens.LKShapes
+import java.text.BreakIterator
+import java.util.Locale
 
 /**
  * 代表一個人或一個服務的小圖。
@@ -87,17 +89,40 @@ public fun LKAvatar(
  * 從完整名稱取出要顯示的首字。
  *
  * @param name 完整名稱
- * @return 中日韓取第一個字，拉丁字母取前兩個詞的首字母大寫
+ * @return 中日韓取第一個字，其他文字取前兩個詞的首字母大寫
  */
 internal fun lkAvatarInitials(name: String): String {
-    val trimmed = name.trim()
-    val first = trimmed.firstOrNull() ?: return ""
-    if (first.isLetter() && first.code > 0x7F) return first.toString()
-    return trimmed.split(" ")
-        .filter { it.isNotEmpty() }
-        .take(2)
-        .mapNotNull { it.firstOrNull()?.uppercaseChar() }
-        .joinToString("")
+    val words = name.trim().split(WHITESPACE).filter { it.isNotEmpty() }
+    val first = words.firstOrNull() ?: return ""
+    if (Character.UnicodeScript.of(first.codePointAt(0)) in CJK_SCRIPTS) {
+        return first.firstGrapheme()
+    }
+    return words.take(2).joinToString("") { it.firstGrapheme().uppercase(Locale.ROOT) }
+}
+
+/** 詞與詞之間的空白，包含全形空白。 */
+private val WHITESPACE: Regex = Regex("[\\s\\u00A0\\u3000]+")
+
+/** 名字只取一個字當首字的文字系統。 */
+private val CJK_SCRIPTS: Set<Character.UnicodeScript> = setOf(
+    Character.UnicodeScript.HAN,
+    Character.UnicodeScript.HIRAGANA,
+    Character.UnicodeScript.KATAKANA,
+    Character.UnicodeScript.HANGUL,
+    Character.UnicodeScript.BOPOMOFO,
+)
+
+/**
+ * 使用者眼中的第一個字。
+ *
+ * emoji 與帶組合符號的字母由多個 `Char` 組成，直接取第一個 `Char` 會切壞它。
+ *
+ * @return 第一個完整的字；空字串時回傳空字串
+ */
+private fun String.firstGrapheme(): String {
+    val boundary = BreakIterator.getCharacterInstance(Locale.ROOT).also { it.setText(this) }
+    val end = boundary.next()
+    return if (end == BreakIterator.DONE) "" else substring(0, end)
 }
 
 /** 頭像自己的版面數值，只放沒有對應 token 的尺寸。 */

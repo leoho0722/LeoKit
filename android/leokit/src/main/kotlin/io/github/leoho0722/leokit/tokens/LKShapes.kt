@@ -31,8 +31,11 @@ public object LKShapes {
     /** 由下往上推出的面板：半徑與 [xl] 相同但只有上緣，下緣貼齊螢幕底部。 */
     public val xlTop: Shape = RoundedCornerShape(topStart = LKRadius.radius20, topEnd = LKRadius.radius20)
 
-    /** 全螢幕面板的上緣，行動裝置上最大的圓角。 */
+    /** 行動裝置上最大的圓角。全螢幕面板請用 [xxlTop]。 */
     public val xxl: Shape = RoundedCornerShape(LKRadius.radius28)
+
+    /** 全螢幕面板：半徑與 [xxl] 相同但只有上緣，下緣貼齊螢幕底部。 */
+    public val xxlTop: Shape = RoundedCornerShape(topStart = LKRadius.radius28, topEnd = LKRadius.radius28)
 
     /** 膠囊按鈕、filter chip、狀態標記、頭像。FAB 請用 [lg] 而不是這個。 */
     public val pill: Shape = RoundedCornerShape(percent = 50)
