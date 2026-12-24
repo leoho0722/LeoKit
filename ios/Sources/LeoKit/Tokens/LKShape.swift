@@ -30,9 +30,9 @@ public enum LKShape {
     /// 卡片、群組列表容器、彈出選單
     public static let lg = RoundedRectangle(cornerRadius: LKRadius.radius14, style: .continuous)
 
-    /// 由下往上推出的面板與對話框的上緣、大型特色卡片
+    /// 對話框、大型特色卡片。由下往上推出的面板交給系統的 `.sheet`，不用自己套圓角
     public static let xl = RoundedRectangle(cornerRadius: LKRadius.radius20, style: .continuous)
 
-    /// 全螢幕面板的上緣，行動裝置上最大的圓角
+    /// 行動裝置上最大的圓角
     public static let xxl = RoundedRectangle(cornerRadius: LKRadius.radius28, style: .continuous)
 }

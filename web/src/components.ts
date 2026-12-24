@@ -1089,30 +1089,53 @@ export interface AvatarOptions {
   class?: string;
 }
 
-/** 中日韓取第一個字，拉丁字母取前兩個詞的首字母。 */
+/**
+ * 使用者眼中的第一個字。emoji 與帶組合符號的字母由多個 code unit 組成，用索引取會切壞它；
+ * 沒有 `Intl.Segmenter` 的瀏覽器退到第一個 code point。
+ */
+function firstGrapheme(text: string): string {
+  if (typeof Intl.Segmenter === 'function') {
+    for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) {
+      return segment;
+    }
+  }
+  return Array.from(text)[0] ?? '';
+}
+
+/** 只取一個字當首字的文字系統：中日韓，以及相鄰字母會連在一起的連寫文字，例如阿拉伯文。 */
+const SINGLE_INITIAL_START = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Nko}\p{Script=Mongolian}\p{Script=Mandaic}]/u;
+
+/** 開頭的空白與隱形字元。從由右至左的 App 貼上的名字，開頭常帶看不見的方向標記。 */
+const LEADING_INVISIBLES = /^[\s\p{Cf}]+/u;
+
+/** 中日韓與連寫文字取第一個字，其他文字取前兩個詞的首字母大寫；喬治亞文的大寫只用於整段文字，維持原樣。 */
 function initials(name: string): string {
-  const trimmed = name.trim();
-  if (!trimmed) return '';
-  const first = trimmed.charAt(0);
-  if (/[　-鿿가-힯]/.test(first)) return first;
-  return trimmed
+  const words = name
     .split(/\s+/)
+    .map((word) => word.replace(LEADING_INVISIBLES, ''))
+    .filter(Boolean);
+  const first = words[0] ?? '';
+  if (SINGLE_INITIAL_START.test(first)) return firstGrapheme(first);
+  return words
     .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
+    .map(firstGrapheme)
+    .map((letter) => (/^\p{Script=Georgian}/u.test(letter) ? letter : letter.toUpperCase()))
     .join('');
 }
 
 /** 代表一個人或一個服務的小圖。退階順序是圖片 → 首字 → 字形。 */
 export function Avatar(options: AvatarOptions): HTMLSpanElement {
-  const label = options.name ?? options.ariaLabel;
+  // 只有空白或隱形字元的名字取不出首字也讀不出來，視同沒有名字
+  const name = options.name?.replace(LEADING_INVISIBLES, '').trim() || undefined;
+  const label = name ?? (options.ariaLabel?.trim() || undefined);
   let children: Child[];
   if (options.src) {
-    children = [h('img', { src: options.src, alt: options.name ?? '', loading: 'lazy' })];
-  } else if (options.name) {
+    children = [h('img', { src: options.src, alt: name ?? '', loading: 'lazy' })];
+  } else if (name) {
     children = [
       h('span', {
         class: options.size === 'lg' ? 'title-3' : 'label',
-        text: initials(options.name),
+        text: initials(name),
       }),
     ];
   } else {

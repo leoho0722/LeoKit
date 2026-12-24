@@ -32,7 +32,7 @@ node tokens/generate.mjs
 - `web/src/tokens.generated.css`
 - `web/src/tokens.generated.ts`
 
-不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會重新產生並以 `git diff --exit-code` 檢查結果是否過期。
+不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會重新產生並以 `git status` 檢查結果是否過期，漏提交的新檔也會擋下；來源已移除、卻還留著的舊產生檔由產生器報錯。
 
 ### 為什麼有兩個來源檔
 
@@ -40,7 +40,7 @@ node tokens/generate.mjs
 
 ### 產生器的保證
 
-產生器會遞迴解析 `{brand}` 這類色彩別名並擋下成環、把每個色彩攤平成 light 與 dark 兩組值，輸出順序完全由來源檔的順序決定。這份確定性是 CI 能用 `git diff --exit-code` 當檢查的前提；修改產生器時不要引入非決定性的輸出，例如時間戳、未排序的集合或隨機 id。
+產生器會遞迴解析 `{brand}` 這類色彩別名並擋下成環、把每個色彩攤平成 light 與 dark 兩組值，輸出順序完全由來源檔的順序決定。這份確定性是 CI 能用 `git status` 當檢查的前提；修改產生器時不要引入非決定性的輸出，例如時間戳、未排序的集合或隨機 id。
 
 ### 產生檔與手寫檔的分界
 
@@ -95,6 +95,7 @@ node tokens/generate.mjs
 - 檔案分類與 iOS 一致：一型別一檔，檔名就是型別名；元件的 enum、選項與資料型別各自獨立成檔，不併在元件檔裡。
 - AGP 9 已內建 Kotlin 支援，不要額外套用 `org.jetbrains.kotlin.android`。
 - `-Xexplicit-api=strict` 也會套用到測試原始碼，因此測試裡的宣告同樣要標註 `public`。
+- 元件的語意、尺寸與畫面用 Robolectric 加 Compose UI test 在 JVM 上測（`LKComponentsTest`），不需要模擬器；設定在 `src/test/resources/robolectric.properties`。
 - Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`）。
 - `LKAvatar` 接受呼叫端提供的圖片內容，不替使用者選擇 Coil 或 Glide；`LKTip` 的狀態交由 App 的 DataStore 管理。
 - 發佈使用 `com.vanniktech.maven.publish` 推送至 Maven Central (Central Portal)，不再發佈到 GitHub Packages。本機驗證發佈產物可執行：
@@ -134,9 +135,9 @@ node tokens/generate.mjs
 依修改範圍執行對應驗證；跨平台 token 或元件變更應盡量跑完整檢查。
 
 ```bash
-# 根目錄：重新產生 token，並重現 CI 的過期檢查
+# 根目錄：重新產生 token，並重現 CI 的過期檢查（commit 之後執行，第二行不能有任何輸出）
 node tokens/generate.mjs
-git diff --exit-code
+git status --short -- '*.generated.*'
 
 # Web（build 必須跑在 test 之前，測試吃的是 dist）
 cd web

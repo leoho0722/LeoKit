@@ -43,11 +43,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
+      # 有殘留的舊產生檔時，產生器會自己失敗
       - name: 重跑產生器
         run: node tokens/generate.mjs
       - name: 產生的檔案必須與 commit 的一致
         run: |
-          if ! git diff --exit-code; then
+          # 用 git status 而不是 git diff：後者看不到忘了 commit 的新產生檔
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff
             echo "::error::產生的 token 檔案過期了。請執行 node tokens/generate.mjs 並一起 commit。"
             exit 1
           fi

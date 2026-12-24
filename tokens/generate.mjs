@@ -11,10 +11,10 @@
  *   web/src/tokens.generated.css
  *   web/src/tokens.generated.ts
  *
- * 確定性：同樣的輸入永遠產生同樣的位元組，所以 CI 可以用 git diff --exit-code 檢查是否忘了重跑。
+ * 確定性：同樣的輸入永遠產生同樣的位元組，所以 CI 可以用 git status 檢查是否忘了重跑。
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -92,11 +92,23 @@ const typeStyles = tokens.type.groups.flatMap((g) =>
 );
 
 /* ---------- 輸出 ---------- */
+/** 這次寫出的檔案，用來找出來源已經移除、卻還留在 repo 裡的舊產生檔。 */
+const written = new Set();
+
 function write(relPath, body) {
   const abs = join(ROOT, relPath);
+  written.add(abs);
   mkdirSync(dirname(abs), { recursive: true });
   writeFileSync(abs, body.endsWith('\n') ? body : body + '\n', 'utf8');
   console.log('  寫入', relPath, `(${body.length} 字元)`);
+}
+
+/** 列出這次沒有產生、卻還在原始碼目錄裡的產生檔。只回報不刪除，由人確認後自己刪。 */
+function staleFiles() {
+  return ['ios/Sources', 'android/leokit/src/main', 'web/src']
+    .flatMap((dir) => readdirSync(join(ROOT, dir), { recursive: true }).map((file) => join(ROOT, dir, file)))
+    .filter((abs) => abs.includes('.generated.') && !written.has(abs))
+    .map((abs) => relative(ROOT, abs));
 }
 
 /* ===================== Swift ===================== */
@@ -517,4 +529,10 @@ swift();
 kotlin();
 css();
 ts();
+
+const stale = staleFiles();
+if (stale.length > 0) {
+  console.error(`這些產生檔已經沒有對應的來源，請確認後刪除：\n  ${stale.join('\n  ')}`);
+  process.exit(1);
+}
 console.log('完成。');

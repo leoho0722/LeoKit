@@ -10,7 +10,7 @@
 #   其他                   全跑（tokens/、.github/、根目錄設定檔…）
 #
 # 只要有任何非文件變更就跑 tokens job：產生器會寫進三端，
-# 只改單一平台也可能把 *.generated.* 改歪，那道 git diff --exit-code 一定要在。
+# 只改單一平台也可能把 *.generated.* 改歪，那道過期檢查一定要在。
 #
 # 認不出比對範圍時（第一次推分支、force push、淺 clone）一律全跑。
 # 這支的失誤成本不對稱：多跑只是浪費 runner，漏跑會讓壞掉的 commit 進 main。

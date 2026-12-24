@@ -54,7 +54,9 @@ public struct LKAvatar: View {
         usesBrandTone: Bool = false,
         isDecorative: Bool = false
     ) {
-        self.name = name
+        // 只有空白或隱形字元的名字取不出首字也讀不出來，視同沒有名字
+        let trimmedName = name?.droppingLeadingInvisibles.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        self.name = trimmedName.isEmpty ? nil : trimmedName
         self.source = source
         self.size = size
         self.isSquare = isSquare
@@ -99,8 +101,8 @@ private extension LKAvatar {
     /// 沒有圖片時的內容：有名字就取首字，沒有就用人形字形
     @ViewBuilder
     var fallback: some View {
-        if let name, !initials(of: name).isEmpty {
-            Text(initials(of: name))
+        if let name {
+            Text(name.avatarInitials)
                 .font(size.font)
         } else {
             Image(systemName: "person.fill")
@@ -123,9 +125,6 @@ extension LKAvatar {
 
         /// 人形字形相對於整個頭像的比例
         static var glyphRatio: CGFloat { 0.5 }
-
-        /// 方形頭像的圓角
-        static var squareRadius: CGFloat { 6 }
     }
 }
 
@@ -154,35 +153,10 @@ private extension LKAvatar {
     /// 頭像的形狀：人是圓形，服務是小圓角的方形
     var shape: AnyShape {
         if isSquare {
-            AnyShape(RoundedRectangle(cornerRadius: Layout.squareRadius, style: .continuous))
+            AnyShape(LKShape.sm)
         } else {
             AnyShape(Circle())
         }
-    }
-}
-
-// MARK: - Private Method
-
-private extension LKAvatar {
-
-    /// 從完整名稱取出要顯示的首字
-    ///
-    /// - Parameter name: 完整名稱
-    /// - Returns: 中日韓取第一個字，拉丁字母取前兩個詞的首字母大寫
-    func initials(of name: String) -> String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let first = trimmed.first else {
-            return ""
-        }
-        if first.isLetter, !first.isASCII {
-            return String(first)
-        }
-        return trimmed
-            .split(separator: " ")
-            .prefix(2)
-            .compactMap { $0.first }
-            .map { String($0).uppercased() }
-            .joined()
     }
 }
 

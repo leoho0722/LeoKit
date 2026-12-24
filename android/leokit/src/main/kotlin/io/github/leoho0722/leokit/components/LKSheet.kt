@@ -50,7 +50,7 @@ public fun LKSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         sheetState = sheetState,
-        shape = LKShapes.xl,
+        shape = LKShapes.xlTop,
         containerColor = colors.bgElevated,
         contentColor = colors.textPrimary,
         scrimColor = colors.bgScrim,

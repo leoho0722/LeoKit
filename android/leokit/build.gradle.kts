@@ -22,6 +22,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    testOptions {
+        // Robolectric 要讀得到合併後的 manifest 與資源，才能啟動測試用的 Activity
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 kotlin {
@@ -42,10 +47,14 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     compileOnly(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
+    // 測試用的空 Activity；只進 debug，不影響發佈的 release
+    debugImplementation(libs.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
 }
 
 // 依 Maven Central (Central Portal) 官方發佈規範設定：
