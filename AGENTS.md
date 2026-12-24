@@ -63,6 +63,7 @@ node tokens/generate.mjs
 ### iOS
 
 - 只支援 iOS，最低版本以 `Package.swift` 的 `platforms` 宣告為準；原始碼位於 `ios/Sources/LeoKit`，測試位於 `ios/Tests/LeoKitTests`。
+- 原始碼依用途分資料夾：`Tokens/` 放 token，`Components/` 放元件與它們的 enum、選項型別，`ViewModifiers/` 放以 `View` 修飾子提供的元件（`View+<元件>.swift`），`Extensions/` 放其他系統型別的擴充（`<型別>+<功能>.swift`）。
 - 字級使用 Dynamic Type，色彩使用動態色，圓角使用 continuous style；圖示使用 SF Symbols 字串，不在套件內攜帶圖示資產。
 - 畫面使用 `LKColor`；測試或工具需要主題原始值時使用 `LKColorValues`。
 - Linux 容器沒有 SwiftUI，只能驗證 manifest 與語法：
