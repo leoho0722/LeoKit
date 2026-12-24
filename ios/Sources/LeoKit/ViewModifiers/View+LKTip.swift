@@ -24,6 +24,6 @@ extension View {
     /// - Note: 關閉鈕的文字由 TipKit 提供；被指的元素要有自己的輔助使用標籤，不要靠提示說明它
     public func lkTipAppearance() -> some View {
         tipBackground(LKColor.brandSubtle)
-            .tipCornerRadius(LKRadius.radiusMd)
+            .tipCornerRadius(LKRadius.radius10)
     }
 }

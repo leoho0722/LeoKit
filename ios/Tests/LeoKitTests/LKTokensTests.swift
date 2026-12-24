@@ -98,25 +98,25 @@ struct LKTokensTests {
         #expect(LKSize.tapMinAndroid == 48)
     }
 
-    /// 圓角刻度由小到大，中間沒有跳掉或顛倒
+    /// 圓角刻度的名稱就是實際數值，並且由小到大
     @Test
-    func radiusScale_fromNoneToLargest_increasesMonotonically() {
+    func radiusScale_atEveryStep_matchesNameAndIncreases() {
         // Given
-        let scale = [
-            LKRadius.radiusNone,
-            LKRadius.radiusXs,
-            LKRadius.radiusSm,
-            LKRadius.radiusMd,
-            LKRadius.radiusLg,
-            LKRadius.radiusXl,
-            LKRadius.radius2xl,
-        ]
 
         // When
-        let sorted = scale.sorted()
+        let scale = [
+            LKRadius.radius0,
+            LKRadius.radius4,
+            LKRadius.radius6,
+            LKRadius.radius10,
+            LKRadius.radius14,
+            LKRadius.radius20,
+            LKRadius.radius28,
+        ]
 
         // Then
-        #expect(scale == sorted, "圓角尺度必須由小到大")
+        #expect(scale == [0, 4, 6, 10, 14, 20, 28])
+        #expect(LKRadius.radiusPill == 999)
     }
 
     /// 停用態與按下態的不透明度都落在看得出來但不至於消失的範圍

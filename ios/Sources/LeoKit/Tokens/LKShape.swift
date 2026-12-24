@@ -16,23 +16,23 @@ public enum LKShape {
     // MARK: - Properties
 
     /// 不做圓角：滿版圖片、貼齊邊緣的分隔區塊
-    public static let none = RoundedRectangle(cornerRadius: LKRadius.radiusNone, style: .continuous)
+    public static let none = RoundedRectangle(cornerRadius: LKRadius.radius0, style: .continuous)
 
     /// checkbox、小標記、內嵌的程式碼片段
-    public static let xs = RoundedRectangle(cornerRadius: LKRadius.radiusXs, style: .continuous)
+    public static let xs = RoundedRectangle(cornerRadius: LKRadius.radius4, style: .continuous)
 
     /// 小尺寸按鈕、分段控制項裡的選取指示
-    public static let sm = RoundedRectangle(cornerRadius: LKRadius.radiusSm, style: .continuous)
+    public static let sm = RoundedRectangle(cornerRadius: LKRadius.radius6, style: .continuous)
 
     /// 預設圓角：按鈕、輸入框、小卡片
-    public static let md = RoundedRectangle(cornerRadius: LKRadius.radiusMd, style: .continuous)
+    public static let md = RoundedRectangle(cornerRadius: LKRadius.radius10, style: .continuous)
 
     /// 卡片、群組列表容器、彈出選單
-    public static let lg = RoundedRectangle(cornerRadius: LKRadius.radiusLg, style: .continuous)
+    public static let lg = RoundedRectangle(cornerRadius: LKRadius.radius14, style: .continuous)
 
     /// 由下往上推出的面板與對話框的上緣、大型特色卡片
-    public static let xl = RoundedRectangle(cornerRadius: LKRadius.radiusXl, style: .continuous)
+    public static let xl = RoundedRectangle(cornerRadius: LKRadius.radius20, style: .continuous)
 
     /// 全螢幕面板的上緣，行動裝置上最大的圓角
-    public static let xxl = RoundedRectangle(cornerRadius: LKRadius.radius2xl, style: .continuous)
+    public static let xxl = RoundedRectangle(cornerRadius: LKRadius.radius28, style: .continuous)
 }

@@ -14,8 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 

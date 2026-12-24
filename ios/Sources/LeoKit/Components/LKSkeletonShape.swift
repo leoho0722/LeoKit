@@ -40,7 +40,7 @@ extension LKSkeletonShape {
     var radius: CGFloat {
         switch self {
         case .line, .title:
-            LKRadius.radiusXs
+            LKRadius.radius4
         case .circle:
             LKRadius.radiusPill
         }

@@ -18,41 +18,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
 import io.github.leoho0722.leokit.tokens.LKOpacity
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
-
-/** 按鈕在畫面上的重要程度。一個畫面最多一個 [Primary]，也最多一個 [Destructive]。 */
-public enum class LKButtonVariant {
-    /** 使用者下一步該做的事。 */
-    Primary,
-
-    /** 同等重要的替代動作。 */
-    Secondary,
-
-    /** 有份量但非主要：匯入、分享。 */
-    Tonal,
-
-    /** 低調動作：工具列、卡片角落。 */
-    Plain,
-
-    /** 刪除、解除連結。一定要有二次確認。 */
-    Destructive,
-}
-
-/** 按鈕的大小。[Medium] 高 44dp，同時滿足 Apple 與 Material 的最小可點範圍。 */
-public enum class LKButtonSize {
-    /** 擠在一起的版面裡的次要按鈕；不到 48dp，要靠周圍留白把可點範圍補足。 */
-    Small,
-
-    /** 預設大小，高 44dp。 */
-    Medium,
-
-    /** 主要行動按鈕、整列寬的按鈕、表單的送出。 */
-    Large,
-}
 
 /**
  * LeoKit 的按鈕。

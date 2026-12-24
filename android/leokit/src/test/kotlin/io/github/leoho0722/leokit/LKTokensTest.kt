@@ -65,12 +65,13 @@ public class LKTokensTest {
     }
 
     @Test
-    public fun `圓角尺度是遞增的`() {
+    public fun `圓角名稱就是實際的 dp 數`() {
         val scale = listOf(
-            LKRadius.radiusNone, LKRadius.radiusXs, LKRadius.radiusSm,
-            LKRadius.radiusMd, LKRadius.radiusLg, LKRadius.radiusXl, LKRadius.radius2xl,
+            LKRadius.radius0, LKRadius.radius4, LKRadius.radius6,
+            LKRadius.radius10, LKRadius.radius14, LKRadius.radius20, LKRadius.radius28,
         ).map { it.value }
-        assertEquals("圓角尺度必須由小到大", scale.sorted(), scale)
+        assertEquals(listOf(0f, 4f, 6f, 10f, 14f, 20f, 28f), scale)
+        assertEquals(999f, LKRadius.radiusPill.value, 0f)
     }
 
     @Test
