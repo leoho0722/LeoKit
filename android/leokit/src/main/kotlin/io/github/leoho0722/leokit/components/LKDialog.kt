@@ -72,7 +72,7 @@ public fun LKDialog(
                 Text(text = message, style = typography.callout, color = colors.textSecondary)
             }
         },
-        shape = LKShapes.lg,
+        shape = LKShapes.xl,
         containerColor = colors.bgElevated,
         titleContentColor = colors.textPrimary,
         textContentColor = colors.textSecondary,
