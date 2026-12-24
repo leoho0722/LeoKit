@@ -1102,15 +1102,17 @@ function firstGrapheme(text: string): string {
   return Array.from(text)[0] ?? '';
 }
 
-const CJK_START = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}]/u;
+/** 只取一個字當首字的文字系統：中日韓，以及兩個字母相鄰會連寫成另一個詞的阿拉伯文。 */
+const SINGLE_INITIAL_START = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Script=Arabic}]/u;
 
-/** 中日韓取第一個字，其他文字取前兩個詞的首字母大寫。 */
+/** 中日韓與阿拉伯文取第一個字，其他文字取前兩個詞的首字母大寫；喬治亞文的大寫只用於整段文字，維持原樣。 */
 function initials(name: string): string {
-  if (CJK_START.test(name)) return firstGrapheme(name);
+  if (SINGLE_INITIAL_START.test(name)) return firstGrapheme(name);
   return name
     .split(/\s+/)
     .slice(0, 2)
-    .map((part) => firstGrapheme(part).toUpperCase())
+    .map(firstGrapheme)
+    .map((letter) => (/^\p{Script=Georgian}/u.test(letter) ? letter : letter.toUpperCase()))
     .join('');
 }
 

@@ -455,6 +455,8 @@ test('Avatar 的首字依文字系統取字，不會切壞 emoji', () => {
     ['Élodie Martin', 'ÉM'],
     ['Иван Петров', 'ИП'],
     ['🐱 Cat', '🐱C'],
+    ['محمد علي', 'م'],
+    ['გია ბერ', 'გბ'],
     ['  leo\u3000ho  ', 'LH'],
   ]) {
     assert.equal(Avatar({ name }).querySelector('span').textContent, expected, name);

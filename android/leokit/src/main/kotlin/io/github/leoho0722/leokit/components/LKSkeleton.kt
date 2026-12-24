@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainWidth
 import io.github.leoho0722.leokit.LKTheme
 import io.github.leoho0722.leokit.tokens.LKShapes
@@ -40,7 +41,7 @@ public fun LKSkeleton(
     Box(
         modifier = modifier
             .height(height)
-            .then(if (shape == LKSkeletonShape.Circle) Modifier.widthAtLeastHeight() else Modifier)
+            .then(if (shape == LKSkeletonShape.Circle) Modifier.widthAtLeastHeight(height) else Modifier)
             .background(LKTheme.colors.bgSubtle, corner),
     )
 }
@@ -50,10 +51,13 @@ public fun LKSkeleton(
  *
  * 空的 Box 沒有自己的寬度，圓形不補寬度就會是 0，整塊看不見。
  *
+ * @param defaultHeight 高度還沒定下來時用的值；父層用 `IntrinsicSize` 詢問寬度時就是這種情況
  * @return 補上寬度下限的修飾子
  */
-private fun Modifier.widthAtLeastHeight(): Modifier = layout { measurable, constraints ->
-    val minWidth = constraints.constrainWidth(constraints.minHeight)
+private fun Modifier.widthAtLeastHeight(defaultHeight: Dp): Modifier = layout { measurable, constraints ->
+    val height = if (constraints.hasFixedHeight) constraints.maxHeight else defaultHeight.roundToPx()
+    val minWidth = constraints.constrainWidth(height)
     val placeable = measurable.measure(constraints.copy(minWidth = minWidth))
-    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    // 詢問 intrinsic 寬度時，內容會忽略 minWidth 直接回報 0，所以這裡要自己補上
+    layout(maxOf(placeable.width, minWidth), placeable.height) { placeable.place(0, 0) }
 }

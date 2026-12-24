@@ -1,6 +1,7 @@
 package io.github.leoho0722.leokit
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,6 +79,17 @@ public class LKComponentsTest {
     }
 
     @Test
+    public fun `圓形骨架在依內容決定寬度的父層裡維持正圓`() {
+        setContent {
+            Column(Modifier.width(IntrinsicSize.Max)) {
+                LKSkeleton(Modifier.testTag("circle"), LKSkeletonShape.Circle)
+            }
+        }
+
+        compose.onNodeWithTag("circle").assertWidthIsEqualTo(LKSize.avatarMd)
+    }
+
+    @Test
     public fun `圓形骨架以呼叫端給的寬度為準`() {
         setContent {
             Column { LKSkeleton(Modifier.testTag("circle").width(24.dp), LKSkeletonShape.Circle) }
@@ -151,6 +163,8 @@ public class LKComponentsTest {
             "Élodie Martin" to "ÉM",
             "Иван Петров" to "ИП",
             "🐱 Cat" to "🐱C",
+            "محمد علي" to "م",
+            "გია ბერ" to "გბ",
             "  leo\u3000ho  " to "LH",
             " " to "",
         ).forEach { (name, expected) -> assertEquals(name, expected, lkAvatarInitials(name)) }

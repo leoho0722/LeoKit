@@ -30,7 +30,7 @@ LeoKit/
 | `web/src/tokens.generated.css` | CSS 自訂屬性與字級 class |
 | `web/src/tokens.generated.ts` | 型別化的 token 物件 |
 
-產生器是確定性的：同樣的輸入永遠產生同樣的位元組，所以 CI 用 `git diff --exit-code`
+產生器是確定性的：同樣的輸入永遠產生同樣的位元組，所以 CI 用 `git status`
 檢查有沒有人改了 token 卻忘了重跑。**不要手動編輯任何 `*.generated.*`。**
 
 字級的平台對應（`body` 在 iOS 是 `.body`、在 Android 是 `bodyLarge`）放在
@@ -146,7 +146,7 @@ npm install @leoho0722/leokit
 下列元件的外觀也有修正，有做截圖測試的 App 需要更新基準圖：
 
 - **Android**：`LKDialog` 圓角由 14 改為 20；`LKSheet` 只保留上緣圓角；`LKSkeleton` 的圓形不給寬度時維持正圓；`LKPickerField` 與 `LKStepper` 的停用狀態會變淡；`LKAvatar` 的名字只有空白時顯示人形圖示。
-- **三端的頭像首字**：iOS 與 Android 的非中日韓名字一律取兩個詞的首字母（`Élodie Martin` 由「É」改為「ÉM」），Android 與 Web 不再切壞 emoji，Web 的名字只有空白時顯示人形圖示。
+- **三端的頭像首字**：iOS 與 Android 的非中日韓名字改取兩個詞的首字母，阿拉伯文除外（`Élodie Martin` 由「É」改為「ÉM」），Android 與 Web 不再切壞 emoji，Web 的名字只有空白時顯示人形圖示。
 - **Web**：骨架方塊圓角由 6 改為 4。
 
 ## 發佈
