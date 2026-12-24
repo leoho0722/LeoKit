@@ -28,7 +28,7 @@ const BANNER_LINES = [
 ];
 
 /* ---------- 命名 ---------- */
-// bg-canvas -> bgCanvas · spacing-16 -> spacing16 · radius-2xl -> radius2xl
+// bg-canvas -> bgCanvas · spacing-16 -> spacing16 · radius-10 -> radius10
 const camel = (name) =>
   name
     .replace(/\./g, '_')
@@ -246,7 +246,8 @@ function swift() {
       typeName: 'LKRadius',
       fileName: 'LKRadius.generated.swift',
       summary:
-        '圓角半徑的刻度，單位為 pt。'
+        '圓角半徑的刻度，名稱就是實際的 pt 數。'
+        + '`radiusPill` 是例外，代表兩端全圓。'
         + 'iOS 請透過 `LKShape` 取用，它已經套上 Apple 平台該用的連續曲線圓角。',
     },
     size: {
@@ -367,7 +368,7 @@ function kotlin() {
         '元件之間與元件內部的間距刻度，名稱就是實際的 dp 數。'
         + '除了半階的 2，每一階都是 4 的倍數，不要自己插入中間值。',
       radius:
-        '圓角半徑的刻度，單位為 dp。'
+        '圓角半徑的刻度，名稱就是實際的 dp 數。[radiusPill] 是例外，代表兩端全圓。'
         + '元件請透過 [LKShapes] 取用，它已經套上 RoundedCornerShape。',
       size: '控制項高度、圖示、頭像與邊框寬度的固定尺寸，單位為 dp。',
     };

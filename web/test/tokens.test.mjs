@@ -42,6 +42,17 @@ test('spacing token 的名稱就是實際數值，且落在 4pt 尺度上', () =
   }
 });
 
+test('radius token 的名稱就是實際數值，只有 radius-pill 例外', () => {
+  const { 'radius-pill': pill, ...scale } = lkTokens.radius;
+  assert.equal(pill, '999px');
+  assert.ok(Object.keys(scale).length > 0, 'radius token 不應為空');
+  for (const [name, value] of Object.entries(scale)) {
+    const n = Number(name.replace('radius-', ''));
+    assert.ok(Number.isFinite(n), `${name} 的名稱應以實際數值結尾`);
+    assert.equal(value, n === 0 ? '0' : `${n}px`, `${name} 應為 ${n}px`);
+  }
+});
+
 test('字級數量與來源一致，且都有 fontSize / lineHeight', () => {
   const count = source.type.groups.reduce((n, g) => n + g.styles.length, 0);
   assert.equal(Object.keys(lkTokens.type).length, count);
