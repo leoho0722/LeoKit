@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -14,10 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
 import io.github.leoho0722.leokit.LKTheme
 import io.github.leoho0722.leokit.tokens.LKOpacity
-import io.github.leoho0722.leokit.tokens.LKRadius
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
 /**
@@ -52,7 +50,7 @@ public fun LKSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         sheetState = sheetState,
-        shape = LKSheetDefaults.TopShape,
+        shape = LKShapes.xlTop,
         containerColor = colors.bgElevated,
         contentColor = colors.textPrimary,
         scrimColor = colors.bgScrim,
@@ -79,14 +77,4 @@ public fun LKSheet(
             content()
         }
     }
-}
-
-/** 面板自己的外形。 */
-private object LKSheetDefaults {
-
-    /** 只有上緣是圓角：面板的下緣貼齊螢幕底部。 */
-    val TopShape: Shape = RoundedCornerShape(
-        topStart = LKRadius.radius20,
-        topEnd = LKRadius.radius20,
-    )
 }

@@ -25,8 +25,11 @@ public object LKShapes {
     /** 卡片、群組列表容器、彈出選單。 */
     public val lg: Shape = RoundedCornerShape(LKRadius.radius14)
 
-    /** 由下往上推出的面板與對話框的上緣、大型特色卡片。 */
+    /** 對話框、大型特色卡片。由下往上推出的面板請用 [xlTop]。 */
     public val xl: Shape = RoundedCornerShape(LKRadius.radius20)
+
+    /** 由下往上推出的面板：半徑與 [xl] 相同但只有上緣，下緣貼齊螢幕底部。 */
+    public val xlTop: Shape = RoundedCornerShape(topStart = LKRadius.radius20, topEnd = LKRadius.radius20)
 
     /** 全螢幕面板的上緣，行動裝置上最大的圓角。 */
     public val xxl: Shape = RoundedCornerShape(LKRadius.radius28)
