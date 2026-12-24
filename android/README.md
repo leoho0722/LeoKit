@@ -15,7 +15,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.leoho0722:leokit:0.2.0")
+    implementation("io.github.leoho0722:leokit:0.3.0")
 }
 ```
 

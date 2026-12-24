@@ -92,7 +92,7 @@ swift package describe          # iOS：只驗證 manifest
 ### Swift Package
 
 ```swift
-.package(url: "https://github.com/leoho0722/LeoKit.git", .upToNextMinor(from: "0.2.0"))
+.package(url: "https://github.com/leoho0722/LeoKit.git", .upToNextMinor(from: "0.3.0"))
 ```
 
 1.0 之前，次版本可能有破壞性變更。`from:` 會自動升到任何 0.x 版，所以這裡用 `.upToNextMinor(from:)`。
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("io.github.leoho0722:leokit:0.2.0")
+implementation("io.github.leoho0722:leokit:0.3.0")
 ```
 
 ### Web
@@ -121,9 +121,9 @@ echo "@leoho0722:registry=https://npm.pkg.github.com" >> .npmrc
 npm install @leoho0722/leokit
 ```
 
-## 從 0.2.0 升級
+## 從 0.2.0 升級到 0.3.0
 
-0.2.0 之後的版本有下列破壞性變更，舊名稱沒有保留別名。
+0.3.0 有下列破壞性變更，舊名稱沒有保留別名。
 
 圓角 token 改用數值命名，數值本身不變：
 
