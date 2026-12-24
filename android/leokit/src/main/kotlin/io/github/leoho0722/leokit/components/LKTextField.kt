@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 

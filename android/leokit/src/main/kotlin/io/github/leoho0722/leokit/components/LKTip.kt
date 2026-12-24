@@ -14,8 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -88,27 +88,6 @@ public fun LKTip(
         }
     }
 }
-
-/**
- * 一個提示的顯示規則。
- *
- * 三端的欄位刻意保持一致（iOS 交給 TipKit、Web 存 localStorage），
- * 這樣「哪些提示、什麼時候出現」可以寫成一份跨平台的清單。
- */
-public data class LKTipRule(
-    /** 這個提示的識別碼，跨平台共用同一個字串。 */
-    public val id: String,
-    /** 最多顯示幾次。 */
-    public val maxDisplays: Int = 1,
-)
-
-/** 一個提示到目前為止的狀態，由呼叫端存在 DataStore 裡。 */
-public data class LKTipRecord(
-    /** 已經顯示過幾次。 */
-    public val shown: Int = 0,
-    /** 使用者是否已經按過「不再顯示」。 */
-    public val isDone: Boolean = false,
-)
 
 /**
  * 這個提示現在該不該顯示。

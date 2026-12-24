@@ -18,8 +18,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import io.github.leoho0722.leokit.LKShapes
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
 
@@ -129,16 +129,4 @@ public fun LKPickerField(
                 Text(text = help, style = typography.footnote, color = colors.textSecondary)
         }
     }
-}
-
-/** 這個欄位會打開哪一種原生選擇器，決定它前面畫什麼圖示。 */
-public enum class LKPickerFieldKind {
-    /** 從一份清單裡選一個。 */
-    Options,
-
-    /** 選一個日期。 */
-    Date,
-
-    /** 選一個時間。 */
-    Time,
 }

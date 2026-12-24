@@ -45,7 +45,7 @@ node tokens/generate.mjs
 ### 產生檔與手寫檔的分界
 
 - iOS：`LKColorValues.generated.swift` 是主題原始值表，`LKColor.generated.swift` 是畫面用的動態色；把原始值轉成動態 `Color` 的邏輯在手寫的 `LKColorValue.swift`，`LKShape.swift` 則把產生的 `LKRadius` 數值包成 continuous 的 `RoundedRectangle`。
-- Android：產生 `LKColorScheme`、`LKMetrics`、`LKTypography` 三個檔；手寫的 `LKTheme.kt` 把它們組成主題並將完整的 Material 3 `ColorScheme` 與 `Typography` 傳入 `MaterialTheme`，元件一律透過 `LKTheme.colors`／`.typography`／`.shapes` 取用，不要直接引用產生檔。
+- Android：與 iOS 相同，一型別一檔，產生 `LKColorScheme`、`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`、`LKTypography`；手寫的 `tokens/LKShapes.kt` 把 `LKRadius` 數值包成 `RoundedCornerShape`，`LKTheme.kt` 把它們組成主題並將完整的 Material 3 `ColorScheme` 與 `Typography` 傳入 `MaterialTheme`，元件一律透過 `LKTheme.colors`／`.typography`／`.shapes` 取用，不要直接引用產生檔。
 - Web：`tokens.generated.css` 提供自訂屬性與字級 class，手寫的 `leokit.css` 只消費這些變數、不寫死任何色值；`tokens.generated.ts` 是同一份資料的 TypeScript 型別化版本。
 
 改色值動 `tokens.json`，改色彩行為動手寫檔。
@@ -91,6 +91,7 @@ node tokens/generate.mjs
 ### Android
 
 - 使用 Compose + Material 3，公開 API 必須明確標註 `public`。
+- 檔案分類與 iOS 一致：一型別一檔，檔名就是型別名；元件的 enum、選項與資料型別各自獨立成檔，不併在元件檔裡。
 - AGP 9 已內建 Kotlin 支援，不要額外套用 `org.jetbrains.kotlin.android`。
 - `-Xexplicit-api=strict` 也會套用到測試原始碼，因此測試裡的宣告同樣要標註 `public`。
 - Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`）。

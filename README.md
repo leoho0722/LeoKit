@@ -26,7 +26,7 @@ LeoKit/
 | 產出 | 內容 |
 | --- | --- |
 | `ios/Sources/LeoKit/Tokens/LK<型別>.generated.swift` | 一型別一檔：`LKColorValues`（原始值）、`LKColor`、`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`、`LKFont` |
-| `android/.../tokens/LK<主題>.generated.kt` | 依 Kotlin 慣例分三檔：`LKColorScheme`（含淺色／深色 scheme）、`LKMetrics`（`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`）、`LKTypography` |
+| `android/.../tokens/LK<型別>.generated.kt` | 與 iOS 相同，一型別一檔：`LKColorScheme`（含淺色／深色 scheme）、`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`、`LKTypography` |
 | `web/src/tokens.generated.css` | CSS 自訂屬性與字級 class |
 | `web/src/tokens.generated.ts` | 型別化的 token 物件 |
 

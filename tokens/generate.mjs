@@ -7,7 +7,7 @@
  *
  * 產出（全部標記為 generated，不要手動編輯）：
  *   ios/Sources/LeoKit/Tokens/LK<型別>.generated.swift（一型別一檔，守 300 行上限）
- *   android/leokit/src/main/kotlin/io/github/leoho0722/leokit/tokens/LK<主題>.generated.kt（依 Kotlin 慣例分三檔）
+ *   android/leokit/src/main/kotlin/io/github/leoho0722/leokit/tokens/LK<型別>.generated.kt（與 iOS 相同，一型別一檔）
  *   web/src/tokens.generated.css
  *   web/src/tokens.generated.ts
  *
@@ -308,9 +308,9 @@ function swift() {
 
 /* ===================== Kotlin ===================== */
 /*
- * 依 Kotlin 官方 coding conventions 分三檔：語意相關的宣告放同一檔，檔案不長到數百行。
- *   LKColorScheme.generated.kt  data class 與它的兩個 scheme 工廠函式（單一 class + 相關頂層宣告，檔名取該 class）
- *   LKMetrics.generated.kt      LKSpacing / LKRadius / LKSize / LKOpacity（多個宣告，檔名描述內容）
+ * 檔案分類與 iOS 一致：一型別一檔，檔名就是型別名。
+ *   LKColorScheme.generated.kt  data class 與建出它的兩個 scheme 工廠函式
+ *   LKSpacing / LKRadius / LKSize / LKOpacity.generated.kt  各一個 object
  *   LKTypography.generated.kt   字級的 data class
  */
 const KOTLIN_DIR = 'android/leokit/src/main/kotlin/io/github/leoho0722/leokit/tokens';
@@ -360,28 +360,39 @@ function kotlin() {
     );
   }
 
-  /* ---- 度量（間距、圓角、尺寸、不透明度）---- */
+  /* ---- 長度（間距、圓角、尺寸）---- */
   {
     const meta = {
       spacing:
         '元件之間與元件內部的間距刻度，名稱就是實際的 dp 數。'
         + '除了半階的 2，每一階都是 4 的倍數，不要自己插入中間值。',
-      radius: '圓角半徑的刻度，單位為 dp。以 RoundedCornerShape 套用。',
+      radius:
+        '圓角半徑的刻度，單位為 dp。'
+        + '元件請透過 [LKShapes] 取用，它已經套上 RoundedCornerShape。',
       size: '控制項高度、圖示、頭像與邊框寬度的固定尺寸，單位為 dp。',
     };
-    const L = [];
-    lengthFamilies.forEach((fam, i) => {
+    for (const fam of lengthFamilies) {
       if (!meta[fam]) throw new Error(`長度族缺少 Kotlin 說明：${fam}`);
-      if (i > 0) L.push('');
+      const typeName = `LK${fam.charAt(0).toUpperCase() + fam.slice(1)}`;
+      const L = [];
       L.push(`/** ${meta[fam]} */`);
-      L.push(`public object LK${fam.charAt(0).toUpperCase() + fam.slice(1)} {`);
+      L.push(`public object ${typeName} {`);
       for (const t of tokens[fam].tokens) {
         L.push(`    /** ${t.usage} */`);
         L.push(`    public val ${camel(t.name)}: Dp = ${numeric(t.value)}.dp`);
       }
       L.push('}');
-    });
-    L.push('');
+      kotlinFile(
+        `${typeName}.generated.kt`,
+        ['androidx.compose.ui.unit.Dp', 'androidx.compose.ui.unit.dp'],
+        L
+      );
+    }
+  }
+
+  /* ---- 不透明度 ---- */
+  {
+    const L = [];
     L.push('/** 停用、按下、滑過與選取這些狀態要疊上的不透明度。 */');
     L.push('public object LKOpacity {');
     for (const t of tokens.opacity.tokens) {
@@ -389,7 +400,7 @@ function kotlin() {
       L.push(`    public const val ${camel(t.name)}: Float = ${Number(t.value).toFixed(2)}f`);
     }
     L.push('}');
-    kotlinFile('LKMetrics.generated.kt', ['androidx.compose.ui.unit.Dp', 'androidx.compose.ui.unit.dp'], L);
+    kotlinFile('LKOpacity.generated.kt', [], L);
   }
 
   /* ---- 字級 ---- */
