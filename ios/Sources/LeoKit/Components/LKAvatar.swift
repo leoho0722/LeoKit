@@ -123,9 +123,6 @@ extension LKAvatar {
 
         /// 人形字形相對於整個頭像的比例
         static var glyphRatio: CGFloat { 0.5 }
-
-        /// 方形頭像的圓角
-        static var squareRadius: CGFloat { 6 }
     }
 }
 
@@ -154,7 +151,7 @@ private extension LKAvatar {
     /// 頭像的形狀：人是圓形，服務是小圓角的方形
     var shape: AnyShape {
         if isSquare {
-            AnyShape(RoundedRectangle(cornerRadius: Layout.squareRadius, style: .continuous))
+            AnyShape(LKShape.sm)
         } else {
             AnyShape(Circle())
         }

@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,9 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKShapes
 
 /**
  * 代表一個人或一個服務的小圖。
@@ -48,7 +46,7 @@ public fun LKAvatar(
     val colors = LKTheme.colors
     val container = if (brandTone) colors.brandSubtle else colors.bgSubtle
     val content = if (brandTone) colors.brandInk else colors.textSecondary
-    val shape = if (square) RoundedCornerShape(LKAvatarDefaults.SQUARE_RADIUS) else CircleShape
+    val shape = if (square) LKShapes.sm else CircleShape
     val label = name.orEmpty()
 
     Box(
@@ -103,9 +101,6 @@ internal fun lkAvatarInitials(name: String): String {
 
 /** 頭像自己的版面數值，只放沒有對應 token 的尺寸。 */
 private object LKAvatarDefaults {
-
-    /** 方形頭像的圓角。 */
-    val SQUARE_RADIUS: Dp = 6.dp
 
     /** 人形字形相對於整個頭像的比例。 */
     const val GLYPH_RATIO: Float = 0.5f
