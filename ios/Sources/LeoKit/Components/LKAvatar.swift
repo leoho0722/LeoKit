@@ -54,8 +54,8 @@ public struct LKAvatar: View {
         usesBrandTone: Bool = false,
         isDecorative: Bool = false
     ) {
-        // 只有空白的名字取不出首字也讀不出來，視同沒有名字
-        let trimmedName = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        // 只有空白或隱形字元的名字取不出首字也讀不出來，視同沒有名字
+        let trimmedName = name?.droppingLeadingInvisibles.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.name = trimmedName.isEmpty ? nil : trimmedName
         self.source = source
         self.size = size

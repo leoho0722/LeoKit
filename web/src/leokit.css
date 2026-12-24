@@ -391,7 +391,7 @@
 .lk-skeleton { background: var(--bg-subtle); border-radius: var(--radius-4); height: 1em; }
 .lk-skeleton--title { height: 20px; width: 60%; }
 .lk-skeleton--line { height: 14px; }
-.lk-skeleton--circle { width: 40px; height: 40px; border-radius: var(--radius-pill); }
+.lk-skeleton--circle { width: var(--avatar-md); height: var(--avatar-md); border-radius: var(--radius-pill); }
 @keyframes lk-pulse { from, to { opacity: 0.35; } 50% { opacity: 1; } }
 .lk-toggle--full { width: 100%; justify-content: space-between; }
 

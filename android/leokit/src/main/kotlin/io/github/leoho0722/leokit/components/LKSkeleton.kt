@@ -20,7 +20,8 @@ import io.github.leoho0722.leokit.tokens.LKSpacing
  * 只在第一次載入時用，重新整理請保留舊內容。
  * 佔位方塊本身對螢幕閱讀器沒有意義，載入狀態請由外層說明。
  *
- * @param modifier 由呼叫端套在方塊上的修飾子；寬度也由這裡給。圓形只給高度時，寬度會跟著高度維持正圓
+ * @param modifier 由呼叫端套在方塊上的修飾子；寬度也由這裡給。圓形只給高度時，寬度會跟著高度維持正圓；
+ *   父層用 `IntrinsicSize` 決定寬度時問不到自訂的高度，請改用 `Modifier.size`
  * @param shape 佔位方塊的形狀，對應它要頂替的內容
  */
 @Composable

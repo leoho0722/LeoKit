@@ -25,10 +25,14 @@ struct LKInitialsTests {
         ("Élodie Martin", "ÉM"),
         ("Иван Петров", "ИП"),
         ("🐱 Cat", "🐱C"),
+        ("ܡܪܝܡ ܝܘܣܦ", "ܡ"),
+        ("\u{200F}محمد علي", "م"),
+        ("Leo \u{200E}Ho", "LH"),
         ("محمد علي", "م"),
         ("გია ბერ", "გბ"),
         ("  leo\u{3000}ho  ", "LH"),
         (" ", ""),
+        ("\u{2060}", ""),
     ])
     func avatarInitials_forEachScript_takesExpectedCharacters(name: String, expected: String) {
         // Given / When

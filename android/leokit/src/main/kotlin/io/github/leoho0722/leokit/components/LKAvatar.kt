@@ -49,8 +49,8 @@ public fun LKAvatar(
     val container = if (brandTone) colors.brandSubtle else colors.bgSubtle
     val content = if (brandTone) colors.brandInk else colors.textSecondary
     val shape = if (square) LKShapes.sm else CircleShape
-    // 只有空白的名字取不出首字，視同沒有名字才會退到人形字形
-    val label = name.orEmpty().trim()
+    // 只有空白或隱形字元的名字取不出首字，視同沒有名字才會退到人形字形
+    val label = name.orEmpty().dropLeadingInvisibles().trim()
 
     Box(
         modifier = modifier
@@ -89,10 +89,10 @@ public fun LKAvatar(
  * 從完整名稱取出要顯示的首字。
  *
  * @param name 完整名稱
- * @return 中日韓與阿拉伯文取第一個字，其他文字取前兩個詞的首字母大寫
+ * @return 中日韓與連寫文字取第一個字，其他文字取前兩個詞的首字母大寫
  */
 internal fun lkAvatarInitials(name: String): String {
-    val words = name.trim().split(WHITESPACE).filter { it.isNotEmpty() }
+    val words = name.split(WHITESPACE).map { it.dropLeadingInvisibles() }.filter { it.isNotEmpty() }
     val first = words.firstOrNull() ?: return ""
     if (Character.UnicodeScript.of(first.codePointAt(0)) in SINGLE_INITIAL_SCRIPTS) {
         return first.firstGrapheme()
@@ -108,10 +108,18 @@ internal fun lkAvatarInitials(name: String): String {
 private fun String.toInitialCase(): String =
     if (Character.UnicodeScript.of(codePointAt(0)) == Character.UnicodeScript.GEORGIAN) this else uppercase(Locale.ROOT)
 
+/**
+ * 去掉開頭的空白與隱形字元。從由右至左的 App 貼上的名字，開頭常帶看不見的方向標記。
+ *
+ * @return 從第一個看得見的字開始的字串
+ */
+private fun String.dropLeadingInvisibles(): String =
+    dropWhile { it.isWhitespace() || it.category == CharCategory.FORMAT }
+
 /** 詞與詞之間的空白，包含全形空白。 */
 private val WHITESPACE: Regex = Regex("[\\s\\u00A0\\u3000]+")
 
-/** 只取一個字當首字的文字系統：中日韓，以及兩個字母相鄰會連寫成另一個詞的阿拉伯文。 */
+/** 只取一個字當首字的文字系統：中日韓，以及相鄰字母會連在一起的連寫文字，例如阿拉伯文。 */
 private val SINGLE_INITIAL_SCRIPTS: Set<Character.UnicodeScript> = setOf(
     Character.UnicodeScript.HAN,
     Character.UnicodeScript.HIRAGANA,
@@ -119,6 +127,10 @@ private val SINGLE_INITIAL_SCRIPTS: Set<Character.UnicodeScript> = setOf(
     Character.UnicodeScript.HANGUL,
     Character.UnicodeScript.BOPOMOFO,
     Character.UnicodeScript.ARABIC,
+    Character.UnicodeScript.SYRIAC,
+    Character.UnicodeScript.NKO,
+    Character.UnicodeScript.MONGOLIAN,
+    Character.UnicodeScript.MANDAIC,
 )
 
 /**

@@ -455,6 +455,9 @@ test('Avatar 的首字依文字系統取字，不會切壞 emoji', () => {
     ['Élodie Martin', 'ÉM'],
     ['Иван Петров', 'ИП'],
     ['🐱 Cat', '🐱C'],
+    ['ܡܪܝܡ ܝܘܣܦ', 'ܡ'],
+    ['\u200Fمحمد علي', 'م'],
+    ['Leo \u200EHo', 'LH'],
     ['محمد علي', 'م'],
     ['გია ბერ', 'გბ'],
     ['  leo\u3000ho  ', 'LH'],
@@ -468,6 +471,8 @@ test('Avatar 的名字只有空白時視同沒有名字', () => {
   assert.ok(blank.querySelector('svg'), '退回人形字形');
   assert.equal(blank.getAttribute('aria-hidden'), 'true');
   assert.equal(blank.getAttribute('aria-label'), null);
+
+  assert.ok(Avatar({ name: '\u2060' }).querySelector('svg'), '只有隱形字元時也退回人形字形');
 
   const labelled = Avatar({ name: ' ', ariaLabel: '帳號' });
   assert.equal(labelled.getAttribute('aria-label'), '帳號', '還有 ariaLabel 時以它為名稱');
@@ -1130,10 +1135,11 @@ test('Table 有 caption 但放得下時不是 region、不進 Tab 順序；溢�
   }
 });
 
-test('leokit.css 的骨架方塊與對話框、面板圓角和另外兩端一致', () => {
+test('leokit.css 的骨架、對話框與面板的圓角與尺寸和另外兩端一致', () => {
   const css = readFileSync(new URL('../dist/leokit.css', import.meta.url), 'utf8');
   const rule = (selector) => css.split(`\n${selector} {`)[1].split('}')[0];
   assert.match(rule('.lk-skeleton'), /border-radius: var\(--radius-4\)/);
+  assert.match(rule('.lk-skeleton--circle'), /width: var\(--avatar-md\); height: var\(--avatar-md\)/);
   assert.match(rule('.lk-dialog'), /border-radius: var\(--radius-20\)/);
   assert.match(rule('.lk-sheet'), /border-start-start-radius: var\(--radius-20\)/);
   assert.match(rule('.lk-sheet'), /border-start-end-radius: var\(--radius-20\)/);

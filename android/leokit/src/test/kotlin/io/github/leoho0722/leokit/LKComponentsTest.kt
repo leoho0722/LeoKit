@@ -163,10 +163,14 @@ public class LKComponentsTest {
             "Élodie Martin" to "ÉM",
             "Иван Петров" to "ИП",
             "🐱 Cat" to "🐱C",
+            "ܡܪܝܡ ܝܘܣܦ" to "ܡ",
+            "\u200Fمحمد علي" to "م",
+            "Leo \u200EHo" to "LH",
             "محمد علي" to "م",
             "გია ბერ" to "გბ",
             "  leo\u3000ho  " to "LH",
             " " to "",
+            "\u2060" to "",
         ).forEach { (name, expected) -> assertEquals(name, expected, lkAvatarInitials(name)) }
     }
 

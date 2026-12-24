@@ -1102,14 +1102,21 @@ function firstGrapheme(text: string): string {
   return Array.from(text)[0] ?? '';
 }
 
-/** 只取一個字當首字的文字系統：中日韓，以及兩個字母相鄰會連寫成另一個詞的阿拉伯文。 */
-const SINGLE_INITIAL_START = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Script=Arabic}]/u;
+/** 只取一個字當首字的文字系統：中日韓，以及相鄰字母會連在一起的連寫文字，例如阿拉伯文。 */
+const SINGLE_INITIAL_START = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Nko}\p{Script=Mongolian}\p{Script=Mandaic}]/u;
 
-/** 中日韓與阿拉伯文取第一個字，其他文字取前兩個詞的首字母大寫；喬治亞文的大寫只用於整段文字，維持原樣。 */
+/** 開頭的空白與隱形字元。從由右至左的 App 貼上的名字，開頭常帶看不見的方向標記。 */
+const LEADING_INVISIBLES = /^[\s\p{Cf}]+/u;
+
+/** 中日韓與連寫文字取第一個字，其他文字取前兩個詞的首字母大寫；喬治亞文的大寫只用於整段文字，維持原樣。 */
 function initials(name: string): string {
-  if (SINGLE_INITIAL_START.test(name)) return firstGrapheme(name);
-  return name
+  const words = name
     .split(/\s+/)
+    .map((word) => word.replace(LEADING_INVISIBLES, ''))
+    .filter(Boolean);
+  const first = words[0] ?? '';
+  if (SINGLE_INITIAL_START.test(first)) return firstGrapheme(first);
+  return words
     .slice(0, 2)
     .map(firstGrapheme)
     .map((letter) => (/^\p{Script=Georgian}/u.test(letter) ? letter : letter.toUpperCase()))
@@ -1118,8 +1125,8 @@ function initials(name: string): string {
 
 /** 代表一個人或一個服務的小圖。退階順序是圖片 → 首字 → 字形。 */
 export function Avatar(options: AvatarOptions): HTMLSpanElement {
-  // 只有空白的名字取不出首字也讀不出來，視同沒有名字
-  const name = options.name?.trim() || undefined;
+  // 只有空白或隱形字元的名字取不出首字也讀不出來，視同沒有名字
+  const name = options.name?.replace(LEADING_INVISIBLES, '').trim() || undefined;
   const label = name ?? (options.ariaLabel?.trim() || undefined);
   let children: Child[];
   if (options.src) {

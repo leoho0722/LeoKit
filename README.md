@@ -145,9 +145,9 @@ npm install @leoho0722/leokit
 
 下列元件的外觀也有修正，有做截圖測試的 App 需要更新基準圖：
 
-- **Android**：`LKDialog` 圓角由 14 改為 20；`LKSheet` 只保留上緣圓角；`LKSkeleton` 的圓形不給寬度時維持正圓；`LKPickerField` 與 `LKStepper` 的停用狀態會變淡；`LKAvatar` 的名字只有空白時顯示人形圖示。
-- **三端的頭像首字**：iOS 與 Android 的非中日韓名字改取兩個詞的首字母，阿拉伯文除外（`Élodie Martin` 由「É」改為「ÉM」），Android 與 Web 不再切壞 emoji，Web 的名字只有空白時顯示人形圖示。
-- **Web**：骨架方塊圓角由 6 改為 4。
+- **Android**：`LKDialog` 圓角由 14 改為 20；`LKSheet` 只保留上緣圓角；`LKSkeleton` 的圓形不給寬度時維持正圓，載入中的版面可能因此改變；`LKPickerField` 與 `LKStepper` 的停用狀態會變淡；`LKAvatar` 的名字只有空白時顯示人形圖示。
+- **三端的頭像首字**：iOS 與 Android 的非中日韓名字改取兩個詞的首字母（`Élodie Martin` 由「É」改為「ÉM」），阿拉伯文等連寫文字維持一個字；Web 的連寫文字由兩個字母改為一個，喬治亞文不再轉大寫。Android 與 Web 不再切壞 emoji，Web 的名字只有空白時顯示人形圖示。
+- **Web**：骨架方塊圓角由 6 改為 4，圓形骨架由 40 改為 36，與預設頭像同大。
 
 ## 發佈
 
