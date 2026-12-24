@@ -12,7 +12,7 @@ LeoKit/
 ├── tokens/                唯一真實來源與產生器
 │   ├── tokens.json        設計 token，與 Design System artifact 同步
 │   ├── platform-map.json  字級對 iOS / Android 原生字級的對應
-│   └── generate.mjs       產生四份 token 檔
+│   └── generate.mjs       產生三端的 token 檔
 ├── ios/                   SwiftUI
 ├── android/               Compose + Material 3
 ├── web/                   npm 套件，無框架依賴的 DOM 工廠
@@ -142,6 +142,11 @@ npm install @leoho0722/leokit
 - **iOS**：`LKRadius` 的成員跟著改名，例如 `radiusMd` → `radius10`。
 - **Android**：`LKRadius` 的成員同樣改名；`LKShapes` 的 import 改成 `io.github.leoho0722.leokit.tokens.LKShapes`。用 0.2.0 編譯的函式庫要重新編譯，因為 `LKSpinner`、`LKSkeleton` 所在的 JVM 類別也換了。
 - **Web**：CSS 變數與 `lkTokens.radius` 的 key 都要改。CSS 裡殘留的 `var(--radius-md)` **不會報錯，只會讓圓角消失**，升級時請搜尋 `--radius-` 逐一確認。
+
+下列元件的外觀也有修正，有做截圖測試的 App 需要更新基準圖：
+
+- **Android**：`LKDialog` 圓角由 14 改為 20；`LKSheet` 只保留上緣圓角；`LKSkeleton` 的圓形不給寬度時維持正圓；`LKPickerField` 與 `LKStepper` 的停用狀態會變淡；`LKAvatar` 的名字只有空白時顯示人形圖示。
+- **Web**：骨架方塊圓角由 6 改為 4。
 
 ## 發佈
 
