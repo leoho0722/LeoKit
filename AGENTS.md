@@ -32,7 +32,7 @@ node tokens/generate.mjs
 - `web/src/tokens.generated.css`
 - `web/src/tokens.generated.ts`
 
-不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會刪掉所有產生檔再重新產生，並以 `git diff --exit-code` 檢查結果是否過期，漏提交的新檔與殘留的舊檔也會擋下。
+不要手動編輯任何 `*.generated.*`。Token 變更必須把來源檔與產生結果一起提交；CI 會重新產生並以 `git status` 檢查結果是否過期，漏提交的新檔也會擋下；來源已移除、卻還留著的舊產生檔由產生器報錯。
 
 ### 為什麼有兩個來源檔
 
@@ -40,7 +40,7 @@ node tokens/generate.mjs
 
 ### 產生器的保證
 
-產生器會遞迴解析 `{brand}` 這類色彩別名並擋下成環、把每個色彩攤平成 light 與 dark 兩組值，輸出順序完全由來源檔的順序決定。這份確定性是 CI 能用 `git diff --exit-code` 當檢查的前提；修改產生器時不要引入非決定性的輸出，例如時間戳、未排序的集合或隨機 id。
+產生器會遞迴解析 `{brand}` 這類色彩別名並擋下成環、把每個色彩攤平成 light 與 dark 兩組值，輸出順序完全由來源檔的順序決定。這份確定性是 CI 能用 `git status` 當檢查的前提；修改產生器時不要引入非決定性的輸出，例如時間戳、未排序的集合或隨機 id。
 
 ### 產生檔與手寫檔的分界
 
@@ -135,9 +135,9 @@ node tokens/generate.mjs
 依修改範圍執行對應驗證；跨平台 token 或元件變更應盡量跑完整檢查。
 
 ```bash
-# 根目錄：重新產生 token，並重現 CI 的過期檢查
+# 根目錄：重新產生 token，並重現 CI 的過期檢查（commit 之後執行，第二行不能有任何輸出）
 node tokens/generate.mjs
-git diff --exit-code
+git status --short -- '*.generated.*'
 
 # Web（build 必須跑在 test 之前，測試吃的是 dist）
 cd web
