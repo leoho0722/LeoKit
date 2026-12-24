@@ -45,7 +45,7 @@ node tokens/generate.mjs
 ### 產生檔與手寫檔的分界
 
 - iOS：`LKColorValues.generated.swift` 是主題原始值表，`LKColor.generated.swift` 是畫面用的動態色；把原始值轉成動態 `Color` 的邏輯在手寫的 `LKColorValue.swift`，`LKShape.swift` 則把產生的 `LKRadius` 數值包成 continuous 的 `RoundedRectangle`。
-- Android：與 iOS 相同，一型別一檔，產生 `LKColorScheme`、`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`、`LKTypography`；手寫的 `tokens/LKShapes.kt` 把 `LKRadius` 數值包成 `RoundedCornerShape`，`LKTheme.kt` 把它們組成主題並將完整的 Material 3 `ColorScheme` 與 `Typography` 傳入 `MaterialTheme`，元件一律透過 `LKTheme.colors`／`.typography`／`.shapes` 取用，不要直接引用產生檔。
+- Android：與 iOS 相同，一型別一檔，產生 `LKColorScheme`、`LKSpacing`、`LKRadius`、`LKSize`、`LKOpacity`、`LKTypography`；手寫的 `tokens/LKShapes.kt` 把 `LKRadius` 數值包成 `RoundedCornerShape`，`LKTheme.kt` 把它們組成主題並將完整的 Material 3 `ColorScheme` 與 `Typography` 傳入 `MaterialTheme`，元件的色彩與字級一律透過 `LKTheme.colors`／`.typography` 取用，不要直接引用 `LKColorScheme`、`LKTypography`。圓角、間距、尺寸與不透明度不隨主題改變，直接引用 `LKShapes`、`LKSpacing`、`LKSize`、`LKOpacity`；`LKTheme.shapes` 只是 `LKShapes` 的別名。
 - Web：`tokens.generated.css` 提供自訂屬性與字級 class，手寫的 `leokit.css` 只消費這些變數、不寫死任何色值；`tokens.generated.ts` 是同一份資料的 TypeScript 型別化版本。
 
 改色值動 `tokens.json`，改色彩行為動手寫檔。
@@ -63,7 +63,7 @@ node tokens/generate.mjs
 ### iOS
 
 - 只支援 iOS，最低版本以 `Package.swift` 的 `platforms` 宣告為準；原始碼位於 `ios/Sources/LeoKit`，測試位於 `ios/Tests/LeoKitTests`。
-- 原始碼依用途分資料夾：`Tokens/` 放 token，`Components/` 放元件與它們的 enum、選項型別，`ViewModifiers/` 放以 `View` 修飾子提供的元件（`View+<元件>.swift`），`Extensions/` 放其他系統型別的擴充（`<型別>+<功能>.swift`）。
+- 原始碼依用途分資料夾：`Tokens/` 放 token，`Components/` 放元件與它們的 enum、選項型別，`ViewModifiers/` 放以 `View` 修飾子提供的元件（`View+<元件>.swift`），`Extensions/` 放其他系統型別的擴充（`<型別>+<功能>.swift`）。只用來提供某個元件靜態入口的擴充（例如 `.buttonStyle(.lk(.primary))` 的 `lk`）留在該元件的檔案裡。
 - 字級使用 Dynamic Type，色彩使用動態色，圓角使用 continuous style；圖示使用 SF Symbols 字串，不在套件內攜帶圖示資產。
 - 畫面使用 `LKColor`；測試或工具需要主題原始值時使用 `LKColorValues`。
 - Linux 容器沒有 SwiftUI，只能驗證 manifest 與語法：

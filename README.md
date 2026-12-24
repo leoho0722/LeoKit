@@ -92,8 +92,10 @@ swift package describe          # iOS：只驗證 manifest
 ### Swift Package
 
 ```swift
-.package(url: "https://github.com/leoho0722/LeoKit.git", from: "0.2.0")
+.package(url: "https://github.com/leoho0722/LeoKit.git", .upToNextMinor(from: "0.2.0"))
 ```
+
+1.0 之前，次版本可能有破壞性變更。`from:` 會自動升到任何 0.x 版，所以這裡用 `.upToNextMinor(from:)`。
 
 ### Android
 
@@ -118,6 +120,28 @@ implementation("io.github.leoho0722:leokit:0.2.0")
 echo "@leoho0722:registry=https://npm.pkg.github.com" >> .npmrc
 npm install @leoho0722/leokit
 ```
+
+## 從 0.2.0 升級
+
+0.2.0 之後的版本有下列破壞性變更，舊名稱沒有保留別名。
+
+圓角 token 改用數值命名，數值本身不變：
+
+| 舊 | 新 |
+| --- | --- |
+| `radius-none` | `radius-0` |
+| `radius-xs` | `radius-4` |
+| `radius-sm` | `radius-6` |
+| `radius-md` | `radius-10` |
+| `radius-lg` | `radius-14` |
+| `radius-xl` | `radius-20` |
+| `radius-2xl` | `radius-28` |
+
+`radius-pill` 與 `LKShape`／`LKShapes` 的名稱（`sm`、`md` 等）不變。
+
+- **iOS**：`LKRadius` 的成員跟著改名，例如 `radiusMd` → `radius10`。
+- **Android**：`LKRadius` 的成員同樣改名；`LKShapes` 的 import 改成 `io.github.leoho0722.leokit.tokens.LKShapes`。用 0.2.0 編譯的函式庫要重新編譯，因為 `LKSpinner`、`LKSkeleton` 所在的 JVM 類別也換了。
+- **Web**：CSS 變數與 `lkTokens.radius` 的 key 都要改。CSS 裡殘留的 `var(--radius-md)` **不會報錯，只會讓圓角消失**，升級時請搜尋 `--radius-` 逐一確認。
 
 ## 發佈
 
