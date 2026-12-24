@@ -95,6 +95,7 @@ node tokens/generate.mjs
 - 檔案分類與 iOS 一致：一型別一檔，檔名就是型別名；元件的 enum、選項與資料型別各自獨立成檔，不併在元件檔裡。
 - AGP 9 已內建 Kotlin 支援，不要額外套用 `org.jetbrains.kotlin.android`。
 - `-Xexplicit-api=strict` 也會套用到測試原始碼，因此測試裡的宣告同樣要標註 `public`。
+- 元件的語意、尺寸與畫面用 Robolectric 加 Compose UI test 在 JVM 上測（`LKComponentsTest`），不需要模擬器；設定在 `src/test/resources/robolectric.properties`。
 - Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`）。
 - `LKAvatar` 接受呼叫端提供的圖片內容，不替使用者選擇 Coil 或 Glide；`LKTip` 的狀態交由 App 的 DataStore 管理。
 - 發佈使用 `com.vanniktech.maven.publish` 推送至 Maven Central (Central Portal)，不再發佈到 GitHub Packages。本機驗證發佈產物可執行：

@@ -47,7 +47,8 @@ public fun LKAvatar(
     val container = if (brandTone) colors.brandSubtle else colors.bgSubtle
     val content = if (brandTone) colors.brandInk else colors.textSecondary
     val shape = if (square) LKShapes.sm else CircleShape
-    val label = name.orEmpty()
+    // 只有空白的名字取不出首字，視同沒有名字才會退到人形字形
+    val label = name.orEmpty().trim()
 
     Box(
         modifier = modifier

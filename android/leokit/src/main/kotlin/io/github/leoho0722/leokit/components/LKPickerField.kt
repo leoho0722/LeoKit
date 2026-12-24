@@ -14,11 +14,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import io.github.leoho0722.leokit.LKTheme
+import io.github.leoho0722.leokit.tokens.LKOpacity
 import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
 import io.github.leoho0722.leokit.tokens.LKSpacing
@@ -72,11 +75,14 @@ public fun LKPickerField(
             modifier = Modifier
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = LKSize.controlHMd)
+                .alpha(if (enabled) 1f else LKOpacity.opacityDisabled)
                 .border(
                     width = if (isError) LKSize.borderWStrong else LKSize.hairline,
                     color = if (isError) colors.danger else colors.borderControl,
                     shape = LKShapes.md,
                 )
+                // 按壓的漣漪要跟著圓角裁切，否則四個角會畫到邊框外
+                .clip(LKShapes.md)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 // label 是這個 Row 的 sibling，不寫進來的話 TalkBack 聚焦到這顆按鈕時
                 // 只唸得到值，畫面上有兩個以上的欄位就分不出誰是誰

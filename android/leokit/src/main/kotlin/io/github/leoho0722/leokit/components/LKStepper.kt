@@ -48,6 +48,8 @@ public fun LKStepper(
     increaseContentDescription: String = "增加",
 ) {
     val colors = LKTheme.colors
+    val canDecrease = value > valueRange.first
+    val canIncrease = value < valueRange.last
 
     Row(
         modifier = modifier
@@ -61,12 +63,12 @@ public fun LKStepper(
     ) {
         IconButton(
             onClick = { onValueChange((value - step).coerceIn(valueRange)) },
-            enabled = value > valueRange.first,
+            enabled = canDecrease,
         ) {
             Icon(
                 imageVector = LKIcons.Minus,
                 contentDescription = decreaseContentDescription,
-                tint = colors.brand,
+                tint = if (canDecrease) colors.brand else colors.textDisabled,
                 modifier = Modifier.size(LKSize.iconMd),
             )
         }
@@ -78,12 +80,12 @@ public fun LKStepper(
         )
         IconButton(
             onClick = { onValueChange((value + step).coerceIn(valueRange)) },
-            enabled = value < valueRange.last,
+            enabled = canIncrease,
         ) {
             Icon(
                 imageVector = LKIcons.Plus,
                 contentDescription = increaseContentDescription,
-                tint = colors.brand,
+                tint = if (canIncrease) colors.brand else colors.textDisabled,
                 modifier = Modifier.size(LKSize.iconMd),
             )
         }

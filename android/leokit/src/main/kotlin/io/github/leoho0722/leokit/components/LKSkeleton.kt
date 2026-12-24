@@ -2,9 +2,11 @@ package io.github.leoho0722.leokit.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import io.github.leoho0722.leokit.LKTheme
 import io.github.leoho0722.leokit.tokens.LKShapes
 import io.github.leoho0722.leokit.tokens.LKSize
@@ -17,7 +19,7 @@ import io.github.leoho0722.leokit.tokens.LKSpacing
  * 只在第一次載入時用，重新整理請保留舊內容。
  * 佔位方塊本身對螢幕閱讀器沒有意義，載入狀態請由外層說明。
  *
- * @param modifier 由呼叫端套在方塊上的修飾子；寬度也由這裡給
+ * @param modifier 由呼叫端套在方塊上的修飾子；寬度也由這裡給。圓形不給寬度時維持正圓
  * @param shape 佔位方塊的形狀，對應它要頂替的內容
  */
 @Composable
@@ -35,9 +37,13 @@ public fun LKSkeleton(
         LKSkeletonShape.Circle -> LKSize.avatarMd
     }
 
+    // 空的 Box 沒有自己的寬度，圓形不補最小寬度就會是 0，整塊看不見
+    val minWidth = if (shape == LKSkeletonShape.Circle) height else Dp.Unspecified
+
     Box(
         modifier = modifier
             .height(height)
+            .defaultMinSize(minWidth = minWidth)
             .background(LKTheme.colors.bgSubtle, corner),
     )
 }
