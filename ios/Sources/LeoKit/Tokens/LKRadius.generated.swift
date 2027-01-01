@@ -35,6 +35,9 @@ public enum LKRadius {
     /// 卡片、群組化列表容器、彈出選單
     public static let radius14: CGFloat = 14
 
+    /// 漸層或品牌色底的主卡，一個畫面通常只有一張
+    public static let radius16: CGFloat = 16
+
     /// bottom sheet 與 dialog 的上緣、大型特色卡片
     public static let radius20: CGFloat = 20
 

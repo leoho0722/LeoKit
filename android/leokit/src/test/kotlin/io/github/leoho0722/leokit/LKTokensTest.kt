@@ -68,9 +68,9 @@ public class LKTokensTest {
     public fun `圓角名稱就是實際的 dp 數`() {
         val scale = listOf(
             LKRadius.radius0, LKRadius.radius4, LKRadius.radius6,
-            LKRadius.radius10, LKRadius.radius14, LKRadius.radius20, LKRadius.radius28,
+            LKRadius.radius10, LKRadius.radius14, LKRadius.radius16, LKRadius.radius20, LKRadius.radius28,
         ).map { it.value }
-        assertEquals(listOf(0f, 4f, 6f, 10f, 14f, 20f, 28f), scale)
+        assertEquals(listOf(0f, 4f, 6f, 10f, 14f, 16f, 20f, 28f), scale)
         assertEquals(999f, LKRadius.radiusPill.value, 0f)
     }
 

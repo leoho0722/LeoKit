@@ -18,6 +18,8 @@ public object LKRadius {
     public val radius10: Dp = 10.dp
     /** 卡片、群組化列表容器、彈出選單。 */
     public val radius14: Dp = 14.dp
+    /** 漸層或品牌色底的主卡，一個畫面通常只有一張。 */
+    public val radius16: Dp = 16.dp
     /** bottom sheet 與 dialog 的上緣、大型特色卡片。 */
     public val radius20: Dp = 20.dp
     /** 全螢幕 sheet 上緣、行動端最大圓角。 */

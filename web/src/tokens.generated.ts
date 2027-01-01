@@ -98,6 +98,7 @@ export const lkTokens = {
     'radius-6': '6px',
     'radius-10': '10px',
     'radius-14': '14px',
+    'radius-16': '16px',
     'radius-20': '20px',
     'radius-28': '28px',
     'radius-pill': '999px',

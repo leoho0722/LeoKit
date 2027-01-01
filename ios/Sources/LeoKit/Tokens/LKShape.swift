@@ -30,6 +30,9 @@ public enum LKShape {
     /// 卡片、群組列表容器、彈出選單
     public static let lg = RoundedRectangle(cornerRadius: LKRadius.radius14, style: .continuous)
 
+    /// 漸層或品牌色底的主卡，一個畫面通常只有一張
+    public static let hero = RoundedRectangle(cornerRadius: LKRadius.radius16, style: .continuous)
+
     /// 對話框、大型特色卡片。由下往上推出的面板交給系統的 `.sheet`，不用自己套圓角
     public static let xl = RoundedRectangle(cornerRadius: LKRadius.radius20, style: .continuous)
 

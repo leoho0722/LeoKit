@@ -25,6 +25,9 @@ public object LKShapes {
     /** 卡片、群組列表容器、彈出選單。 */
     public val lg: Shape = RoundedCornerShape(LKRadius.radius14)
 
+    /** 漸層或品牌色底的主卡，一個畫面通常只有一張。 */
+    public val hero: Shape = RoundedCornerShape(LKRadius.radius16)
+
     /** 對話框、大型特色卡片。由下往上推出的面板請用 [xlTop]。 */
     public val xl: Shape = RoundedCornerShape(LKRadius.radius20)
 
