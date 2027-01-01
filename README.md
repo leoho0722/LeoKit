@@ -92,7 +92,7 @@ swift package describe          # iOS：只驗證 manifest
 ### Swift Package
 
 ```swift
-.package(url: "https://github.com/leoho0722/LeoKit.git", .upToNextMinor(from: "0.3.0"))
+.package(url: "https://github.com/leoho0722/LeoKit.git", .upToNextMinor(from: "0.3.1"))
 ```
 
 1.0 之前，次版本可能有破壞性變更。`from:` 會自動升到任何 0.x 版，所以這裡用 `.upToNextMinor(from:)`。
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("io.github.leoho0722:leokit:0.3.0")
+implementation("io.github.leoho0722:leokit:0.3.1")
 ```
 
 ### Web

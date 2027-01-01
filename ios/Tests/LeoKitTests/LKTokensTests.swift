@@ -110,12 +110,13 @@ struct LKTokensTests {
             LKRadius.radius6,
             LKRadius.radius10,
             LKRadius.radius14,
+            LKRadius.radius16,
             LKRadius.radius20,
             LKRadius.radius28,
         ]
 
         // Then
-        #expect(scale == [0, 4, 6, 10, 14, 20, 28])
+        #expect(scale == [0, 4, 6, 10, 14, 16, 20, 28])
         #expect(LKRadius.radiusPill == 999)
     }
 
