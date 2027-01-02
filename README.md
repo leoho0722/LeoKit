@@ -73,8 +73,8 @@ Tip 的規則欄位（`id`、`maxDisplays`）三端刻意一致，這樣「哪�
 
 ```bash
 # VS Code：Reopen in Container
-cd web     && npm run build && npm test
-cd android && ./gradlew :leokit:assembleRelease :leokit:test
+(cd web && npm run build && npm test)
+(cd android && ./gradlew :leokit:assembleRelease :leokit:test)
 swift package describe          # iOS：只驗證 manifest
 ```
 

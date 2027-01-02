@@ -132,15 +132,10 @@ node tokens/generate.mjs
 git status --short -- '*.generated.*'
 
 # Web（build 必須跑在 test 之前，測試吃的是 dist）
-cd web
-npm ci
-npm run typecheck
-npm run build
-npm test
+(cd web && npm ci && npm run typecheck && npm run build && npm test)
 
 # Android
-cd ../android
-LANG=C.UTF-8 ./gradlew :leokit:assembleRelease :leokit:test --no-daemon
+(cd android && LANG=C.UTF-8 ./gradlew :leokit:assembleRelease :leokit:test --no-daemon)
 ```
 
 iOS 的指令見上面的「平台規範」。
