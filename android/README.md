@@ -2,22 +2,7 @@
 
 ## 安裝
 
-Android 套件發佈在 Maven Central，不需任何憑證，加入 `mavenCentral()` 即可取得：
-
-```kotlin
-// settings.gradle.kts
-dependencyResolutionManagement {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
-
-// app/build.gradle.kts
-dependencies {
-    implementation("io.github.leoho0722:leokit:0.3.1")
-}
-```
+見根目錄 README 的[安裝](../README.md#安裝)。
 
 ## 用法
 
@@ -48,12 +33,9 @@ LKTheme {
 
 `LKTheme` 同時會把 48 個 Material 3 `ColorScheme` 角色與 15 個 `Typography` 角色對應後交給內層的 `MaterialTheme`，讓 App 直接使用的原生 Material 元件（例如 `DatePickerDialog`）在淺色與深色模式下皆套用 LeoKit 主題。完整對照表見 `leokit/src/main/kotlin/io/github/leoho0722/leokit/LKTheme.kt` 的 KDoc 註解。
 
-## 注意
+## 開發規範
 
-- **AGP 9 內建 Kotlin 支援**，所以不要再套用 `org.jetbrains.kotlin.android`，套了會直接失敗。
-- `explicitApi` 的旗標是透過 `freeCompilerArgs` 加的，會一併套用到測試原始碼，因此測試裡的宣告也要寫出 `public`。
-- 測試用中文的 backtick 函式名稱，locale 必須是 UTF-8（`LANG=C.UTF-8`），
-  否則 Kotlin 編譯器寫不出含中文的 class 檔名。
+見 [AGENTS.md](../AGENTS.md#android)。
 
 ## 編譯與本機發佈驗證
 

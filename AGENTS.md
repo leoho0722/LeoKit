@@ -93,18 +93,12 @@ node tokens/generate.mjs
 
 - 使用 Compose + Material 3，公開 API 必須明確標註 `public`。
 - 檔案分類與 iOS 一致：一型別一檔，檔名就是型別名；元件的 enum、選項與資料型別各自獨立成檔，不併在元件檔裡。
-- AGP 9 已內建 Kotlin 支援，不要額外套用 `org.jetbrains.kotlin.android`。
+- AGP 9 已內建 Kotlin 支援，不要額外套用 `org.jetbrains.kotlin.android`，套了會直接失敗。
 - `-Xexplicit-api=strict` 也會套用到測試原始碼，因此測試裡的宣告同樣要標註 `public`。
 - 元件的語意、尺寸與畫面用 Robolectric 加 Compose UI test 在 JVM 上測（`LKComponentsTest`），不需要模擬器；設定在 `src/test/resources/robolectric.properties`。
-- Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`）。
+- Kotlin 測試名稱可能含中文；執行測試時維持 UTF-8 locale（`LANG=C.UTF-8`），否則編譯器寫不出含中文的 class 檔名。
 - `LKAvatar` 接受呼叫端提供的圖片內容，不替使用者選擇 Coil 或 Glide；`LKTip` 的狀態交由 App 的 DataStore 管理。
-- 發佈使用 `com.vanniktech.maven.publish` 推送至 Maven Central (Central Portal)，不再發佈到 GitHub Packages。本機驗證發佈產物可執行：
-
-  ```bash
-  LANG=C.UTF-8 ./gradlew :leokit:publishAllPublicationsToLocalStagingRepository \
-    -PlocalStagingDir=/tmp/leokit-maven-staging --no-daemon
-  ```
-
+- 發佈使用 `com.vanniktech.maven.publish` 推送至 Maven Central (Central Portal)，不再發佈到 GitHub Packages。本機驗證發佈產物的指令見 [android/README.md](android/README.md#編譯與本機發佈驗證)。
 - 只跑單一測試時過濾到 class 層級即可；測試名稱是中文 backtick 函式名，用 method 名過濾很脆弱：
 
   ```bash
@@ -128,8 +122,6 @@ node tokens/generate.mjs
   node --test --test-name-pattern 'Button：onClick' test/components.test.mjs
   ```
 
-- 不要把 `web/dist/` 或其他建置輸出加入版本控制。
-
 ## 建置與測試
 
 依修改範圍執行對應驗證；跨平台 token 或元件變更應盡量跑完整檢查。
@@ -140,23 +132,15 @@ node tokens/generate.mjs
 git status --short -- '*.generated.*'
 
 # Web（build 必須跑在 test 之前，測試吃的是 dist）
-cd web
-npm ci
-npm run typecheck
-npm run build
-npm test
+(cd web && npm ci && npm run typecheck && npm run build && npm test)
 
 # Android
-cd android
-LANG=C.UTF-8 ./gradlew :leokit:assembleRelease :leokit:test --no-daemon
-
-# iOS：Linux 容器可執行的檢查
-cd ..
-swift package describe
-swiftc -parse ios/Sources/LeoKit/Tokens/*.swift
+(cd android && LANG=C.UTF-8 ./gradlew :leokit:assembleRelease :leokit:test --no-daemon)
 ```
 
-若只修改單一平台，至少執行該平台的 typecheck、build 與 test；若修改 `tokens/`，先重新產生檔案，再確認 `git diff` 只包含預期變更。
+iOS 的指令見上面的「平台規範」。
+
+若只修改單一平台，至少執行該平台的 typecheck、build 與 test；若修改 `tokens/`，照「修改 token 的動線」做。
 
 ## 修改與提交注意事項
 
@@ -164,6 +148,7 @@ swiftc -parse ios/Sources/LeoKit/Tokens/*.swift
 - 跨平台新增或修改元件時，維持三端一致的語意、命名、狀態與可及性契約；具體視覺與互動可依平台原生慣例調整。
 - 優先使用現有 token，不要在元件內新增未定義的色彩、間距、圓角或尺寸常數。
 - 保持公開 API 的命名與既有元件風格一致；新增行為應補上對應平台的測試。
+- 正體中文的文件、註解與 commit 訊息不用破折號（`—`、`——`），依語意改成逗號、冒號或分號；數字區間的連接號 `–`（如 `0–100`）保留。`tokens/tokens.json`、`tokens/generate.mjs` 的 `BANNER_LINES` 與它產生的 `*.generated.*`，以及 `web/package.json` 裡既有的破折號不要順手改。
 - 不要提交 `node_modules/`、`web/dist/`、Gradle/Xcode 建置輸出、`local.properties` 或其他已列於 `.gitignore` 的本機檔案。
 - 發佈版本時，`web/package.json`（含 `web/package-lock.json`）與 `android/gradle.properties` 的版本必須和 `vX.Y.Z` tag 一致；Android 發佈至 Maven Central，Web 發佈至 GitHub Packages，iOS 套件透過 git tag 發佈。
 

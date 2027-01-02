@@ -44,6 +44,8 @@ AppBar、Avatar、Badge、Banner、Button、Card、Checkbox、Chip、Combobox、
 EmptyState、ListRow、Menu、PickerField、Progress、Radio、SegmentedControl、Sheet、
 Slider、Stepper、TabBar、Table、Tabs、TextField、Tip、Toast、Toggle。
 
+另外還有輔助元件：Skeleton (三端)、Spinner 與 ChoiceGroup (Android、Web)、List (Web)。
+
 元件語意與名稱三端一致，實作各自原生：原生已有對等元件的一律薄包裝，不自繪。
 所以同一個元件在三端的形狀可能不同，這是刻意的：
 
@@ -71,8 +73,8 @@ Tip 的規則欄位（`id`、`maxDisplays`）三端刻意一致，這樣「哪�
 
 ```bash
 # VS Code：Reopen in Container
-cd web     && npm run build && npm test
-cd android && ./gradlew :leokit:assembleRelease :leokit:test
+(cd web && npm run build && npm test)
+(cd android && ./gradlew :leokit:assembleRelease :leokit:test)
 swift package describe          # iOS：只驗證 manifest
 ```
 
@@ -115,6 +117,13 @@ implementation("io.github.leoho0722:leokit:0.3.1")
 ```
 
 ### Web
+
+GitHub Packages 的 npm 套件要登入才能安裝，先在 `~/.npmrc` 設定有 `read:packages` 權限的
+personal access token (classic)，不要把它寫進專案的 `.npmrc`：
+
+```text
+//npm.pkg.github.com/:_authToken=<你的 token>
+```
 
 ```bash
 echo "@leoho0722:registry=https://npm.pkg.github.com" >> .npmrc
