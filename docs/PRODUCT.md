@@ -33,7 +33,7 @@ LeoKit 提供同一份 token 與同一組元件語意，再用各平台原生的
 | --- | --- |
 | 資料的排序、分頁、非同步搜尋與格式化 | 畫出結果並回報操作；已經載入的選項可以在 Combobox 內過濾 |
 | 導覽、浮層何時開關、Toast 何時出現 | 提供內容與外觀，狀態由呼叫端或平台持有 |
-| 圖片載入 | Android 提供插槽，由 App 選 Coil 或 Glide |
+| 圖片載入 | iOS 與 Web 用平台內建的方式載入 App 給的網址；Android 沒有內建，提供插槽由 App 選 Coil 或 Glide |
 | 提示看過了沒有 | 三端用同一組規則欄位；iOS 交給 TipKit，Android 交給 App 的 DataStore，Web 存在 `localStorage` |
 | 產品圖示 | 不提供圖示集，只有元件自己要用的功能性字形 |
 
@@ -43,4 +43,4 @@ LeoKit 提供同一份 token 與同一組元件語意，再用各平台原生的
 
 - **不支援 macOS**：硬撐只會讓元件的語意走樣（[#1](https://github.com/leoho0722/LeoKit/pull/1)）。
 - **Web 不依賴框架**：元件是回傳 `HTMLElement` 的函式。
-- **不替 App 選相依套件**：圖片載入器與提示狀態的儲存方式由 App 決定。
+- **不替 App 選相依套件**：Android 的圖片載入器與提示狀態的儲存方式由 App 決定。
