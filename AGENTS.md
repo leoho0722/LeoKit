@@ -17,6 +17,8 @@ LeoKit 是一套跨平台設計系統元件庫，提供三種原生實作：
 
 SwiftPM 無法從 git URL 解析子目錄裡的套件，所以 `Package.swift` 必須放在 repository 根目錄；原始碼仍在 `ios/`，由 target 的 `path` 指過去。兩者是同一個套件，不是兩套設定。
 
+新增元件、參數或 token 前先讀 [docs/PRODUCT.md](docs/PRODUCT.md)；改外觀、互動、可及性或文案前先讀 [docs/DESIGN.md](docs/DESIGN.md)；改網頁元件處理傳入內容的方式、相依套件或發佈流程前先讀 [docs/SECURITY.md](docs/SECURITY.md)。
+
 ## Token 與產生檔
 
 `tokens/tokens.json` 是唯一真實來源；`tokens/platform-map.json` 存放 iOS 與 Android 的字級對應。修改 token 後，從 repository 根目錄執行：
