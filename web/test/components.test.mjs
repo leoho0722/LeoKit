@@ -9,7 +9,7 @@ import {
   Sheet, Dialog, Menu, Toast, Tip, tipShouldShow, tipShown, tipDismiss, tipReset,
   Avatar, EmptyState, Progress, Spinner, Skeleton, Table,
   Slider, Stepper, PickerField, Combobox,
-  lkTokens, setTheme,
+  setTheme,
 } from '../dist/index.js';
 
 test('Button：variant 與 size 反映在 class 上，並帶對應的字級 class', () => {
