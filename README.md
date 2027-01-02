@@ -44,7 +44,7 @@ AppBar、Avatar、Badge、Banner、Button、Card、Checkbox、Chip、Combobox、
 EmptyState、ListRow、Menu、PickerField、Progress、Radio、SegmentedControl、Sheet、
 Slider、Stepper、TabBar、Table、Tabs、TextField、Tip、Toast、Toggle。
 
-另外還有載入用的輔助元件：三端都有 Skeleton，Android 與 Web 還有 Spinner。
+另外還有輔助元件：Skeleton (三端)、Spinner 與 ChoiceGroup (Android、Web)、List (Web)。
 
 元件語意與名稱三端一致，實作各自原生：原生已有對等元件的一律薄包裝，不自繪。
 所以同一個元件在三端的形狀可能不同，這是刻意的：

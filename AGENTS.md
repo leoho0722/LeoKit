@@ -139,7 +139,7 @@ npm run build
 npm test
 
 # Android
-cd android
+cd ../android
 LANG=C.UTF-8 ./gradlew :leokit:assembleRelease :leokit:test --no-daemon
 ```
 
@@ -153,7 +153,7 @@ iOS 的指令見上面的「平台規範」。
 - 跨平台新增或修改元件時，維持三端一致的語意、命名、狀態與可及性契約；具體視覺與互動可依平台原生慣例調整。
 - 優先使用現有 token，不要在元件內新增未定義的色彩、間距、圓角或尺寸常數。
 - 保持公開 API 的命名與既有元件風格一致；新增行為應補上對應平台的測試。
-- 正體中文的文件、註解與 commit 訊息不用破折號（`—`、`——`），依語意改成逗號、冒號或分號；數字區間的連接號 `–`（如 `0–100`）保留。`tokens/tokens.json`、`tokens/generate.mjs` 的檔頭與它產生的 `*.generated.*`，以及 `web/package.json` 裡既有的破折號不要順手改。
+- 正體中文的文件、註解與 commit 訊息不用破折號（`—`、`——`），依語意改成逗號、冒號或分號；數字區間的連接號 `–`（如 `0–100`）保留。`tokens/tokens.json`、`tokens/generate.mjs` 的 `BANNER_LINES` 與它產生的 `*.generated.*`，以及 `web/package.json` 裡既有的破折號不要順手改。
 - 不要提交 `node_modules/`、`web/dist/`、Gradle/Xcode 建置輸出、`local.properties` 或其他已列於 `.gitignore` 的本機檔案。
 - 發佈版本時，`web/package.json`（含 `web/package-lock.json`）與 `android/gradle.properties` 的版本必須和 `vX.Y.Z` tag 一致；Android 發佈至 Maven Central，Web 發佈至 GitHub Packages，iOS 套件透過 git tag 發佈。
 
