@@ -44,6 +44,8 @@ AppBar、Avatar、Badge、Banner、Button、Card、Checkbox、Chip、Combobox、
 EmptyState、ListRow、Menu、PickerField、Progress、Radio、SegmentedControl、Sheet、
 Slider、Stepper、TabBar、Table、Tabs、TextField、Tip、Toast、Toggle。
 
+另外還有載入用的輔助元件：三端都有 Skeleton，Android 與 Web 還有 Spinner。
+
 元件語意與名稱三端一致，實作各自原生：原生已有對等元件的一律薄包裝，不自繪。
 所以同一個元件在三端的形狀可能不同，這是刻意的：
 
@@ -115,6 +117,13 @@ implementation("io.github.leoho0722:leokit:0.3.1")
 ```
 
 ### Web
+
+GitHub Packages 的 npm 套件要登入才能安裝，先在 `~/.npmrc` 設定有 `read:packages` 權限的
+personal access token (classic)，不要把它寫進專案的 `.npmrc`：
+
+```text
+//npm.pkg.github.com/:_authToken=<你的 token>
+```
 
 ```bash
 echo "@leoho0722:registry=https://npm.pkg.github.com" >> .npmrc

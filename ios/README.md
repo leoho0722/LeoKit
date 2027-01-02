@@ -36,19 +36,7 @@ struct SubscriptionRow: View {
 
 ## 編譯
 
-要 macOS + Xcode。Linux 容器裡沒有 SwiftUI，只能做 manifest 與語法驗證：
-
-```bash
-swift package describe
-swiftc -parse ios/Sources/LeoKit/Tokens/*.swift
-```
+要 macOS + Xcode，指令見 [AGENTS.md](../AGENTS.md#ios)。Linux 容器裡沒有 SwiftUI，只能做 manifest 與語法驗證。
 
 在 Mac 上也**不要用 `swift build`**：它一律編給 host，也就是 macOS，
 而這個套件只支援 iOS，會直接在 `import UIKit` 爆 `no such module 'UIKit'`。
-要編 iOS 得用 xcodebuild 指定 destination，而 `test` 的 destination
-必須是具體機器，不能用 generic：
-
-```bash
-xcodebuild build -scheme LeoKit -destination 'generic/platform=iOS'
-xcodebuild test  -scheme LeoKit -destination "id=$(.github/scripts/pick-ios-simulator.sh)"
-```
