@@ -45,8 +45,6 @@ dependencies {
     api(libs.compose.foundation)
     api(libs.compose.material3)
     implementation(libs.androidx.core.ktx)
-    compileOnly(libs.compose.ui.tooling.preview)
-    debugImplementation(libs.compose.ui.tooling)
     // 測試用的空 Activity；只進 debug，不影響發佈的 release
     debugImplementation(libs.compose.ui.test.manifest)
 
