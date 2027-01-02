@@ -88,7 +88,7 @@ const numeric = (v) => parseFloat(String(v).replace(/px|rem|em|%/g, '')) || 0;
 
 /* ---------- 字級 ---------- */
 const typeStyles = tokens.type.groups.flatMap((g) =>
-  g.styles.map((s) => ({ ...s, family: s.family ?? g.family, group: g.name }))
+  g.styles.map((s) => ({ ...s, family: s.family ?? g.family }))
 );
 
 /* ---------- 輸出 ---------- */
